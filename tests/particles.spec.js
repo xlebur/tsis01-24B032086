@@ -11,27 +11,61 @@ test.describe('particles', () => {
     await expect(canvas(page)).toHaveAttribute('data-shape', 'lock');
   });
 
-  test('AC-08 scroll to activities shows camera', async ({ page }) => {
+  // Each section owns one shape; the reading line sits 30% down the viewport.
+  const STORY = [
+    ['intro', 'lock'], ['education', 'unlock'], ['subjects', 'unlock'], ['activities', 'ball'],
+    ['projects', 'camera'], ['plans', 'knight'], ['contact', 'lock'], ['privacy', 'lock'],
+  ];
+  const putLineIn = (page, id, frac) => page.evaluate(([i, f]) => {
+    const r = document.getElementById(i).getBoundingClientRect();
+    window.scrollTo({ top: scrollY + r.top + r.height * f - innerHeight * 0.3, behavior: 'instant' });
+  }, [id, frac]);
+
+  test('AC-08 scroll to projects shows camera', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
     await expect(canvas(page)).toHaveAttribute('data-state', 'animated', { timeout: 15_000 });
-    await page.locator('#activities').evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await putLineIn(page, 'projects', 0.5);
     await expect(canvas(page)).toHaveAttribute('data-shape', 'camera');
   });
 
-  test('the sport part of activities shows the ball, the end shows the knight', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
+  test('every section holds its shape fully formed in the middle (no morph while reading)', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await expect(canvas(page)).toHaveAttribute('data-state', 'animated', { timeout: 15_000 });
-    const lineAt = async (frac) => page.evaluate((f) => {
-      const a = document.getElementById('activities').getBoundingClientRect();
-      // put the reading line (30% of the viewport) at the given fraction of the activities section
-      window.scrollTo({ top: scrollY + a.top + a.height * f - innerHeight * 0.3, behavior: 'instant' });
-    }, frac);
-    await lineAt(0.7);
-    await expect(canvas(page)).toHaveAttribute('data-shape', 'ball');
-    await lineAt(1.0);
-    await expect(canvas(page)).toHaveAttribute('data-shape', 'knight');
+    for (const [id, shape] of STORY) {
+      await putLineIn(page, id, 0.5);
+      await expect(canvas(page), id).toHaveAttribute('data-shape', shape);
+      await expect(canvas(page), id).toHaveAttribute('data-morph', '0');
+    }
+  });
+
+  test('shapes change only near section borders, over at least a third of the screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await expect(canvas(page)).toHaveAttribute('data-state', 'animated', { timeout: 15_000 });
+    // Walk across the activities → projects border (ball → camera) in 10px steps and measure the morph zone.
+    const border = await page.evaluate(() => document.getElementById('projects').getBoundingClientRect().top + scrollY);
+    const morphing = [];
+    for (let y = border - 500; y <= border + 500; y += 10) {
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y - 900 * 0.3);
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+      const m = Number(await canvas(page).getAttribute('data-morph'));
+      if (m > 0 && m < 1) morphing.push(y);
+    }
+    expect(morphing.length).toBeGreaterThan(0);
+    const zone = morphing[morphing.length - 1] - morphing[0];
+    expect(zone).toBeGreaterThanOrEqual(900 / 3);
+    expect(zone).toBeLessThanOrEqual(900 * 0.6);
+  });
+
+  test('sections that own a shape are tall enough to hold it on desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    for (const [id] of STORY.slice(1)) {
+      const h = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().height);
+      expect(h, id).toBeGreaterThanOrEqual(900 * 0.75);
+    }
   });
 
   test('AC-09 reduced motion shows a static lock and the content stays visible', async ({ page }) => {

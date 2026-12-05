@@ -5,7 +5,7 @@ Written on 2026-12-05, before the first code generation. The visual direction wa
 - **B** — "technical drawing";
 - **C** — "hacker terminal".
 
-He chose **C, terminal**, and added a scroll-driven 3D particle animation.
+He chose **C, terminal**, and added a scroll-driven 3D particle animation. After seeing the first full version (2026-12-05) he rejected the terminal look as hard to read and the particles as looking cheap, and left the new style to the developer's taste (see D5).
 
 ## Sitemap and wireframes
 
@@ -56,12 +56,13 @@ All sources are editable Mermaid. PNG renders sit next to them and are generated
 | `api/config.php` | Database credentials. **Only on the server, never in git.** `config.example.php` is the committed template. |
 | `.htaccess` | HTTPS redirect, `ErrorDocument 404`, security headers. |
 
-**Visual language ("terminal"):**
-- dark background, monospace "commands" as section labels (`$ whoami`, `$ cat education`, `$ ls activities`);
-- large sans-serif for the main statements;
-- one green accent colour.
+**Visual language (since 2026-12-05, replacing the first "terminal" style):**
+- calm dark background with two faint colour glows; no monospace text anywhere;
+- one readable typeface, Inter (self-hosted, covers every Kazakh letter), large tight headlines, 17 px body text with 1.65 line height;
+- a blue → violet accent, small section numbers (01, 02 …) above the headings;
+- the particle cloud on the right, one shape per section.
 
-The terminal look is common among IT students. What makes this site personal is the particle cloud that turns into Omar's own symbols (security, video, volleyball, chess) and his own content.
+What makes the site personal is the particle cloud that turns into Omar's own symbols (security, sport, video, chess), his own photo, his own 3D work and his own content.
 
 ## Navigation
 
@@ -127,11 +128,22 @@ For local development and automated tests the same PHP code runs against SQLite:
   - no failure if a CDN is blocked.
 - **Trade-off:** about 0.55 MB more to upload, and no shared cache across sites. To protect first render, it is loaded lazily after the page `load` event.
 
+### D5. One particle shape per section, with the morph only at section borders
+- **Decision:** each section carries `data-particle` (intro lock → education/subjects open lock → activities volleyball → projects camera → plans knight → contact/privacy lock). The shape is fully formed while its section is read; the change runs only over 42% of a screen height around the border between two sections, and every section is at least 80% of a screen tall on wide screens.
+- **Why:** Omar found the first version changed shapes too fast (three shapes inside the activities section). One shape per section also fits the content better: the camera now sits next to his renders and videos, the knight next to his plans.
+- **Trade-off:** more scrolling on desktop. The morph itself now looks richer (particles leave in a staggered wave, swing out and settle, colours run blue → violet, a few sparkle), which costs a per-frame loop over the points only while a morph is running.
+
+### D6. Inter served from our own domain instead of system fonts or Google Fonts
+- **Decision:** three WebP-sized WOFF2 files of Inter (latin, cyrillic, cyrillic-ext; ~93 KB together), split by `unicode-range`, so a page downloads only the scripts it shows.
+- **Why:** the system font stack and the monospace labels read poorly on Windows; Google Fonts would send every visitor's IP address to a third party and break the strict CSP.
+- **Trade-off:** ~93 KB more on first load (the two most used files are preloaded); `font-display: swap` shows text at once in the fallback font.
+
 ## Reused components
 
 | Component | Use | Licence |
 |---|---|---|
 | Three.js | WebGL rendering of the particle cloud | MIT |
+| Inter 4 (via `@fontsource-variable/inter` 5.3) | Site typeface | OFL-1.1 |
 | Mermaid / mermaid-cli | Documentation diagrams only (not on the site) | MIT |
 | Playwright, axe-core | Automated tests only (not on the site) | Apache-2.0 / MPL-2.0 |
 

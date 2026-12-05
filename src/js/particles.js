@@ -1,4 +1,5 @@
-// Scroll-driven particle cloud: lock → open lock → camera → volleyball → knight → lock.
+// Scroll-driven particle cloud. Every section owns one shape (data-particle="lock" …): the shape stays fully
+// formed while its section is read and flows into the next one only around the border between two sections.
 // Loaded lazily after the page has loaded; any failure leaves the page fully usable (data-state="off").
 import {
   WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Points, ShaderMaterial,
@@ -6,65 +7,87 @@ import {
 } from '../vendor/three.module.min.js';
 import { sampleShape } from './shapes.js';
 
-/** Where each shape is fully formed: a section and a fraction of its height under the reading line. */
-const KEYFRAMES = [
-  { section: 'intro', at: 0, shape: 'lock' },
-  { section: 'education', at: 0, shape: 'unlock' },
-  { section: 'subjects', at: 1, shape: 'unlock' },
-  { section: 'activities', at: 0.35, shape: 'camera' }, // media and video roles
-  { section: 'activities', at: 0.7, shape: 'ball' }, // volleyball captain, sport
-  { section: 'activities', at: 1, shape: 'knight' }, // chess
-  { section: 'projects', at: 0.9, shape: 'lock' },
-];
 /** The reading line sits 30% down the viewport. */
 const READING_LINE = 0.3;
+/** A morph takes this share of the viewport height of scrolling, centred on the border between sections. */
+const MORPH_SPAN = 0.42;
+/** How much the per-particle start times are spread: 0 = all at once, larger = a longer wave. */
+const STAGGER = 0.55;
+/** How far particles drift out of the shape halfway through a morph. */
+const SCATTER = 0.16;
 
 const VERTEX = /* glsl */ `
+  attribute float aSeed;
   uniform float uSize;
   uniform float uScale;
-  varying float vDepth;
+  uniform float uTime;
+  uniform vec3 uColorA;
+  uniform vec3 uColorB;
+  varying vec3 vColor;
+  varying float vAlpha;
   void main() {
-    vec4 mv = modelViewMatrix * vec4(position, 1.0);
-    vDepth = clamp((-mv.z - 2.2) / 2.0, 0.0, 1.0);
-    gl_PointSize = uSize * uScale / -mv.z;
+    vec3 p = position;
+    // slow breathing: every particle drifts on its own small loop
+    float ph = aSeed * 6.2831;
+    p += 0.012 * vec3(sin(uTime * 0.7 + ph), cos(uTime * 0.6 + ph * 1.3), sin(uTime * 0.5 + ph * 0.7));
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    float depth = clamp((-mv.z - 2.0) / 2.6, 0.0, 1.0);
+
+    // colour runs across the shape from blue (bottom left) to violet (top right); a few particles sparkle
+    float g = smoothstep(-0.9, 0.9, position.y * 0.8 + position.x * 0.6);
+    float spark = step(0.965, aSeed);
+    float twinkle = spark * (0.55 + 0.45 * sin(uTime * 2.2 + ph * 3.0));
+    vColor = mix(mix(uColorA, uColorB, g), vec3(1.0), 0.65 * twinkle);
+    vAlpha = mix(1.0, 0.35, depth) * (0.75 + 0.25 * fract(aSeed * 7.31)) + 0.6 * twinkle;
+
+    float size = uSize * (0.55 + 0.9 * fract(aSeed * 3.17)) * (1.0 + 1.3 * spark);
+    gl_PointSize = size * uScale / -mv.z;
     gl_Position = projectionMatrix * mv;
   }
 `;
 const FRAGMENT = /* glsl */ `
-  uniform vec3 uColor;
-  varying float vDepth;
+  varying vec3 vColor;
+  varying float vAlpha;
   void main() {
-    float d = length(gl_PointCoord - 0.5);
-    if (d > 0.5) discard;
-    float alpha = smoothstep(0.5, 0.1, d) * mix(0.9, 0.4, vDepth);
-    gl_FragColor = vec4(uColor, alpha);
+    vec2 c = gl_PointCoord - 0.5;
+    float d2 = dot(c, c) * 4.0;          // 0 at the centre, 1 at the edge
+    if (d2 > 1.0) discard;
+    float core = exp(-d2 * 9.0);          // bright centre
+    float halo = (1.0 - d2) * 0.3;        // soft glow around it
+    gl_FragColor = vec4(vColor, (core + halo) * vAlpha);
   }
 `;
 
-const ease = (t) => t * t * (3 - 2 * t);
+const clamp01 = (x) => Math.min(Math.max(x, 0), 1);
+const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 
-/** Reading-line position of every keyframe, in document pixels. */
-function keyframePositions() {
-  return KEYFRAMES.map((k) => {
-    const el = document.getElementById(k.section);
-    if (!el) return null;
+/** The sections that own a shape, with their borders in document pixels. */
+function stations() {
+  return [...document.querySelectorAll('[data-particle]')].map((el) => {
     const r = el.getBoundingClientRect();
-    return { y: r.top + window.scrollY + r.height * k.at, shape: k.shape };
-  }).filter(Boolean);
+    return { top: r.top + window.scrollY, shape: el.dataset.particle };
+  });
 }
 
-/** The two shapes to blend for the current scroll position, and how far between them we are. */
-function blendAt(line, frames) {
-  if (line <= frames[0].y) return { a: frames[0].shape, b: frames[0].shape, t: 0 };
-  for (let i = 0; i < frames.length - 1; i++) {
-    const from = frames[i], to = frames[i + 1];
-    if (line <= to.y) {
-      const span = to.y - from.y;
-      return { a: from.shape, b: to.shape, t: span > 0 ? (line - from.y) / span : 1 };
-    }
+/**
+ * The two shapes to blend for a reading-line position, and the morph progress k (0 = first shape fully formed).
+ * The morph only runs within ±span/2 of the border between two sections whose shapes differ.
+ */
+export function blendAt(line, list, span) {
+  if (!list.length) return { a: 'lock', b: 'lock', k: 0 };
+  let i = 0;
+  while (i + 1 < list.length && line >= list[i + 1].top) i++;
+  const here = list[i].shape;
+  // Towards the next border?
+  const next = list[i + 1];
+  if (next && next.shape !== here && line > next.top - span / 2) {
+    return { a: here, b: next.shape, k: clamp01((line - (next.top - span / 2)) / span) };
   }
-  const last = frames[frames.length - 1].shape;
-  return { a: last, b: last, t: 0 };
+  // Just past the previous border?
+  if (i > 0 && list[i - 1].shape !== here && line < list[i].top + span / 2) {
+    return { a: list[i - 1].shape, b: here, k: clamp01((line - (list[i].top - span / 2)) / span) };
+  }
+  return { a: here, b: here, k: 0 };
 }
 
 function webgl2Context(canvas) {
@@ -75,6 +98,18 @@ function webgl2Context(canvas) {
   }
 }
 
+/** Deterministic pseudo-random numbers, so every visit looks the same. */
+function seeded(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 export async function initParticles(canvas) {
   const off = () => { canvas.dataset.state = 'off'; return { state: 'off' }; };
   try {
@@ -82,9 +117,26 @@ export async function initParticles(canvas) {
     if (!context) return off();
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const count = window.innerWidth >= 768 ? 6000 : 2000;
+    const count = window.innerWidth >= 1024 ? 9000 : window.innerWidth >= 768 ? 6000 : 2500;
     const shapes = {};
-    for (const name of new Set(KEYFRAMES.map((k) => k.shape))) shapes[name] = sampleShape(name, count);
+    for (const el of document.querySelectorAll('[data-particle]')) {
+      const name = el.dataset.particle;
+      if (!shapes[name]) shapes[name] = sampleShape(name, count);
+    }
+    if (!shapes.lock) shapes.lock = sampleShape('lock', count);
+
+    // Per particle: a seed (size, colour, sparkle, start time) and a scatter direction for the morph.
+    const random = seeded(7);
+    const seeds = new Float32Array(count);
+    const scatter = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      seeds[i] = random();
+      const u = random() * 2 - 1, phi = random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+      const len = SCATTER * (0.4 + 0.6 * random());
+      scatter[i * 3] = s * Math.cos(phi) * len;
+      scatter[i * 3 + 1] = u * len;
+      scatter[i * 3 + 2] = s * Math.sin(phi) * len;
+    }
 
     const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: false });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -95,11 +147,20 @@ export async function initParticles(canvas) {
     const positions = new Float32Array(shapes.lock);
     const geometry = new BufferGeometry();
     geometry.setAttribute('position', new BufferAttribute(positions, 3));
-    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#7cf29a';
+    geometry.setAttribute('aSeed', new BufferAttribute(seeds, 1));
+    const css = getComputedStyle(document.documentElement);
+    const colorA = css.getPropertyValue('--particle-a').trim() || '#6fd0ff';
+    const colorB = css.getPropertyValue('--particle-b').trim() || '#b57dff';
     const material = new ShaderMaterial({
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
-      uniforms: { uColor: { value: new Color(accent) }, uSize: { value: 9 }, uScale: { value: 1 } },
+      uniforms: {
+        uColorA: { value: new Color(colorA) },
+        uColorB: { value: new Color(colorB) },
+        uSize: { value: 14 },
+        uScale: { value: 1 },
+        uTime: { value: 0 },
+      },
       transparent: true,
       depthWrite: false,
       blending: AdditiveBlending,
@@ -122,6 +183,7 @@ export async function initParticles(canvas) {
 
     if (reduced) {
       canvas.dataset.shape = 'lock';
+      canvas.dataset.morph = '0';
       canvas.dataset.state = 'static';
       renderer.render(scene, camera);
       new ResizeObserver(() => { resize(); renderer.render(scene, camera); }).observe(canvas);
@@ -130,29 +192,64 @@ export async function initParticles(canvas) {
 
     new ResizeObserver(resize).observe(canvas);
 
+    // Section borders move when the language or the window changes; re-measure then, not every frame.
+    let list = stations();
+    const remeasure = () => { list = stations(); };
+    window.addEventListener('resize', remeasure);
+    document.addEventListener('langchange', () => requestAnimationFrame(remeasure));
+    window.addEventListener('load', remeasure);
+    new ResizeObserver(remeasure).observe(document.body);
+
     let lastKey = '';
     const update = () => {
       const line = window.scrollY + window.innerHeight * READING_LINE;
-      const { a, b, t } = blendAt(line, keyframePositions());
-      const k = ease(Math.min(Math.max(t, 0), 1));
-      const key = `${a}|${b}|${k.toFixed(3)}`;
-      if (key !== lastKey) {
-        lastKey = key;
-        const from = shapes[a], to = shapes[b];
-        for (let i = 0; i < positions.length; i++) positions[i] = from[i] + (to[i] - from[i]) * k;
-        geometry.attributes.position.needsUpdate = true;
-        const dominant = k < 0.5 ? a : b;
-        if (canvas.dataset.shape !== dominant) canvas.dataset.shape = dominant;
+      const { a, b, k } = blendAt(line, list, window.innerHeight * MORPH_SPAN);
+      const key = `${a}|${b}|${k.toFixed(4)}`;
+      if (key === lastKey) return;
+      lastKey = key;
+      const from = shapes[a], to = shapes[b];
+      if (a === b || k === 0) positions.set(from);
+      else if (k === 1) positions.set(to);
+      else {
+        // Each particle starts a little later than the one before (by its seed): the shape flows like a wave,
+        // and particles swing out along their scatter direction in the middle of their own trip.
+        for (let i = 0; i < count; i++) {
+          const local = smoother(clamp01((k * (1 + STAGGER) - seeds[i] * STAGGER)));
+          const lift = Math.sin(local * Math.PI);
+          for (let j = 0; j < 3; j++) {
+            const n = i * 3 + j;
+            positions[n] = from[n] + (to[n] - from[n]) * local + scatter[n] * lift;
+          }
+        }
       }
+      geometry.attributes.position.needsUpdate = true;
+      const dominant = k < 0.5 ? a : b;
+      if (canvas.dataset.shape !== dominant) canvas.dataset.shape = dominant;
+      const morph = a === b ? '0' : String(Math.round(k * 1000) / 1000);
+      if (canvas.dataset.morph !== morph) canvas.dataset.morph = morph;
     };
+
+    // The cloud leans a little towards the pointer (wide screens with a mouse only).
+    const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => {
+        tilt.tx = (e.clientY / window.innerHeight - 0.5) * 0.35;
+        tilt.ty = (e.clientX / window.innerWidth - 0.5) * 0.5;
+      }, { passive: true });
+    }
 
     let frame = 0;
     let last = performance.now();
+    let spin = -0.5;
     const loop = (now) => {
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
       update();
-      cloud.rotation.y += dt * 0.25;
+      spin += dt * 0.16;
+      tilt.x += (tilt.tx - tilt.x) * Math.min(dt * 3, 1);
+      tilt.y += (tilt.ty - tilt.y) * Math.min(dt * 3, 1);
+      cloud.rotation.set(0.12 + tilt.x, spin + tilt.y, 0);
+      material.uniforms.uTime.value = now / 1000;
       renderer.render(scene, camera);
       frame = requestAnimationFrame(loop);
     };

@@ -31,7 +31,7 @@ US-04,US,FR-08,"As a visitor I want to send Omar a message from the site so that
 AC-06,AC,US-04,"Given the site in Kazakh and a filled valid form, When I press Send, Then a success message in Kazakh appears and the message is stored in the database",high,2
 AC-07,AC,US-04,"Given the email field contains an invalid address, When I press Send, Then an error message in the current language appears next to the email field and nothing is stored",high,2
 US-05,US,FR-11,"As a visitor I want the hero animation to reflect Omar's different sides so that the site feels personal",medium,2
-AC-08,AC,US-05,"Given a desktop browser with WebGL, When I scroll to the activities section, Then the particle cloud takes the camera shape",medium,2
+AC-08,AC,US-05,"Given a desktop browser with WebGL, When I scroll to the projects section, Then the particle cloud takes the camera shape",medium,2
 AC-09,AC,US-05,"Given the operating system asks for reduced motion, When I open and scroll the page, Then the particles show one static shape and all content stays readable",high,2
 US-06,US,FR-09,"As a visitor I want to know how my data is handled so that I can trust the contact form",high,1
 AC-10,AC,US-06,"Given any of the three languages, When I open the privacy section, Then it states what is collected, where it is stored, who can read it and how to request deletion",high,1

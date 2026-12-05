@@ -8,9 +8,10 @@
 | Diagrams (`docs/diagrams/*`) | Written for this project | Omar | Original work |
 | Portrait photo (`src/media/avatar.webp`) | Provided by Omar; metadata removed | Omar | All rights reserved, used on this site with his consent |
 | 3D renders and animations (`src/media/eye.webp`, `hex-head.*`, `flower.*`) | Omar's own Blender work (the head animation is built on Blender's built-in Suzanne mesh) | Omar | All rights reserved |
+| Inter font (`src/fonts/inter-*.woff2`, from `@fontsource-variable/inter` 5.3.0; licence text in `src/fonts/OFL.txt`) | https://rsms.me/inter/ | Rasmus Andersson and the Inter project authors | SIL Open Font License 1.1 |
 | esbuild 0.27 (build tool only, not deployed) | https://github.com/evanw/esbuild | Evan Wallace | MIT |
 | Mermaid CLI (documentation only, not deployed) | https://github.com/mermaid-js/mermaid-cli | Mermaid contributors | MIT |
 | Playwright (tests only, not deployed) | https://github.com/microsoft/playwright | Microsoft | Apache-2.0 |
 | axe-core / @axe-core/playwright (tests only, not deployed) | https://github.com/dequelabs/axe-core | Deque Systems | MPL-2.0 |
 
-No third-party photographs, icons or web fonts are used. The site uses the visitor's system fonts.
+No third-party photographs or icons are used. The only web font is Inter (above), served from the site itself.

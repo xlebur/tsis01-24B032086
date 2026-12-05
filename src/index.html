@@ -6,6 +6,8 @@
   <title>Omar Urazakov — IT-студент КБТУ на пути в кибербезопасность</title>
   <meta name="description" content="Личный сайт Омара: студент 3 курса КБТУ (информационные технологии), кибербезопасность, видео, 3D и студенческие проекты.">
   <meta name="color-scheme" content="dark">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -13,7 +15,7 @@
   <a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
 
   <header class="site-header">
-    <a class="logo" href="#intro"><span class="prompt" aria-hidden="true">~/</span>omar</a>
+    <a class="logo" href="#intro">Omar Urazakov</a>
 
     <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="nav">
       <span aria-hidden="true">☰</span><span class="visually-hidden" data-i18n="menu.label">Меню</span>
@@ -42,15 +44,13 @@
   <canvas id="particles" class="particles" aria-hidden="true"></canvas>
 
   <main id="main" tabindex="-1">
-    <section id="intro" data-section="intro" class="section intro" aria-labelledby="intro-h">
-      <p class="cmd" aria-hidden="true">$ whoami</p>
+    <section id="intro" data-section="intro" data-particle="lock" class="section intro" aria-labelledby="intro-h">
       <div class="whoami">
         <img class="avatar" src="media/avatar.webp" width="320" height="320" alt="Фото: Омар Уразаков" data-i18n-attr="alt:intro.photo.alt" decoding="async" fetchpriority="high">
         <p class="name" data-i18n="intro.name">Omar Urazakov</p>
       </div>
       <h1 id="intro-h" data-i18n="intro.title">Студент IT, который идёт в кибербезопасность.</h1>
       <p class="lead" data-i18n="intro.lead">3 курс КБТУ. Сам подбираю элективы по кибербезопасности, а вне учёбы снимаю и монтирую видео, моделирую в Blender и строю студенческие проекты.</p>
-      <p class="cmd" aria-hidden="true">$ ls ~/sides</p>
       <h2 class="visually-hidden" data-i18n="intro.sides">Мои стороны</h2>
       <ul class="sides">
         <li data-i18n="side.security">кибербезопасность</li>
@@ -61,8 +61,7 @@
       </ul>
     </section>
 
-    <section id="education" data-section="education" class="section" aria-labelledby="education-h">
-      <p class="cmd" aria-hidden="true">$ cat education.txt</p>
+    <section id="education" data-section="education" data-particle="unlock" class="section" aria-labelledby="education-h">
       <h2 id="education-h" data-i18n="edu.title">Образование</h2>
       <div class="cards">
         <article class="card">
@@ -78,8 +77,7 @@
       </div>
     </section>
 
-    <section id="subjects" data-section="subjects" class="section" aria-labelledby="subjects-h">
-      <p class="cmd" aria-hidden="true">$ ls subjects/</p>
+    <section id="subjects" data-section="subjects" data-particle="unlock" class="section" aria-labelledby="subjects-h">
       <h2 id="subjects-h" data-i18n="subj.title">Пройденные предметы</h2>
       <p class="muted" data-i18n="subj.lead">Курсы, которые я уже закончил в КБТУ.</p>
       <div class="cards">
@@ -102,8 +100,7 @@
       </div>
     </section>
 
-    <section id="activities" data-section="activities" class="section" aria-labelledby="activities-h">
-      <p class="cmd" aria-hidden="true">$ ls activities/</p>
+    <section id="activities" data-section="activities" data-particle="ball" class="section" aria-labelledby="activities-h">
       <h2 id="activities-h" data-i18n="act.title">Активности и увлечения</h2>
       <div class="cards">
         <article class="card" id="act-media">
@@ -135,8 +132,7 @@
       </div>
     </section>
 
-    <section id="projects" data-section="projects" class="section" aria-labelledby="projects-h">
-      <p class="cmd" aria-hidden="true">$ ls projects/</p>
+    <section id="projects" data-section="projects" data-particle="camera" class="section" aria-labelledby="projects-h">
       <h2 id="projects-h" data-i18n="proj.title">Проекты</h2>
       <h3 class="sub" data-i18n="proj.code">Программные проекты</h3>
       <div class="cards">
@@ -177,14 +173,12 @@
       </div>
     </section>
 
-    <section id="plans" data-section="plans" class="section" aria-labelledby="plans-h">
-      <p class="cmd" aria-hidden="true">$ cat plans.txt</p>
+    <section id="plans" data-section="plans" data-particle="knight" class="section" aria-labelledby="plans-h">
       <h2 id="plans-h" data-i18n="plans.title">Планы</h2>
       <p class="lead" data-i18n="plans.text">Дальше — кибербезопасность. Направление, которое я выбрал, — тестирование на проникновение (pentest): находить уязвимости раньше, чем ими воспользуются.</p>
     </section>
 
-    <section id="contact" data-section="contact" class="section" aria-labelledby="contact-h">
-      <p class="cmd" aria-hidden="true">$ ping omar</p>
+    <section id="contact" data-section="contact" data-particle="lock" class="section" aria-labelledby="contact-h">
       <h2 id="contact-h" data-i18n="contact.title">Связь</h2>
       <p data-i18n="contact.lead">Проще всего написать мне в Telegram. Мой код — на GitHub.</p>
       <ul class="links">
@@ -220,8 +214,7 @@
       </form>
     </section>
 
-    <section id="privacy" data-section="privacy" class="section" aria-labelledby="privacy-h">
-      <p class="cmd" aria-hidden="true">$ cat privacy.md</p>
+    <section id="privacy" data-section="privacy" data-particle="lock" class="section" aria-labelledby="privacy-h">
       <h2 id="privacy-h" data-i18n="privacy.title">Приватность</h2>
       <p data-i18n="privacy.shown">Сайт показывает только то, что я сам решил опубликовать: учёбу, роли, увлечения и публичные контакты. Телефона, адреса, оценок и документов здесь нет.</p>
       <p data-i18n="privacy.stored">Аналитики и сторонних трекеров нет. В вашем браузере сохраняется только выбранный язык. Хостинг InfinityFree ставит технический cookie для защиты от ботов.</p>

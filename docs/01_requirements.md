@@ -30,7 +30,7 @@ The site's message is the one Omar asked for: **a versatile person who cares a l
 In scope for release `v1.0`:
 - **One page** (`index.html`) with eight sections: `intro`, `education`, `subjects`, `activities`, `projects`, `plans`, `contact`, `privacy`, plus a `404.html` page.
 - **Three complete languages** (kk, ru, en), switched on the client side.
-- **A "terminal" visual style** with a scroll-driven particle cloud.
+- **A calm dark visual style** with a readable typeface and a scroll-driven particle cloud (the first "terminal" style was dropped at Omar's request on 2026-12-05).
 - **A contact form:** PHP endpoint with storage in the host's MySQL database.
 - **Deployment** to InfinityFree at https://omar-urazakov.site.je.
 - **The full set of engineering documents** required by the course.
@@ -62,7 +62,7 @@ In scope for release `v1.0`:
 | Secret (database password) committed to the public repo | Low | Account compromise | `src/api/config.php` is in `.gitignore`. Only `config.example.php` is committed. History is checked before release. |
 | Hosting quirks (anti-bot page, ignored `.htaccess` headers, slow activation) | Medium | Some checks fail on the live site | Deploy early (morning of 2026-12-06). Test the live site in a real browser. Record limitations in `06_deployment.md`. |
 | 3D animation is slow or breaks on some devices | Medium | Poor experience, performance NFR | Fewer particles on mobile. Static shape for reduced motion. Graceful fallback without WebGL. Library loaded after first render. |
-| Site looks like another student's site | Low | Course failure for both | Own visual concept (terminal + personal particle shapes) and own content. |
+| Site looks like another student's site | Low | Course failure for both | Own visual concept (personal particle shapes, own photo and 3D work) and own content. |
 | Form abused by bots or spam | Medium | Junk in the database | Honeypot, CSRF token, rate limit, length limits. |
 
 ## Exclusions
