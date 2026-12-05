@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="1400" viewBox="0 0 375 1400" font-family="Arial, sans-serif" font-size="13">
+  <title>Low-fidelity wireframe — mobile 375 px</title>
+  <rect width="375" height="1400" fill="#fff"/>
+  <g fill="none" stroke="#333" stroke-width="2">
+    <rect x="8" y="8" width="359" height="52"/>
+    <rect x="16" y="20" width="44" height="28"/>
+    <rect x="180" y="20" width="130" height="28"/>
+    <rect x="320" y="20" width="38" height="28"/>
+    <!-- particles as faint full-width background -->
+    <rect x="8" y="70" width="359" height="300" stroke="#2a7" stroke-dasharray="8 5"/>
+    <rect x="16" y="80" width="343" height="200"/>
+    <rect x="16" y="295" width="343" height="140"/>
+    <rect x="16" y="450" width="343" height="200"/>
+    <rect x="16" y="665" width="343" height="220"/>
+    <rect x="16" y="900" width="343" height="110"/>
+    <rect x="16" y="1025" width="343" height="70"/>
+    <rect x="16" y="1110" width="343" height="190"/>
+    <rect x="16" y="1315" width="343" height="70"/>
+    <rect x="30" y="1150" width="315" height="26"/>
+    <rect x="30" y="1184" width="315" height="26"/>
+    <rect x="30" y="1218" width="315" height="40"/>
+    <rect x="245" y="1266" width="100" height="26"/>
+  </g>
+  <g fill="#333">
+    <text x="22" y="39">Logo</text>
+    <text x="186" y="39">[KK] [RU] [EN]</text>
+    <text x="326" y="39">☰</text>
+    <text x="196" y="75" font-size="11">data-testid="menu" →</text>
+    <text x="24" y="100" fill="#2a7" font-size="11">particles: fewer, dimmed, behind the text</text>
+    <text x="24" y="130">intro: $ whoami, name, sides</text>
+    <text x="24" y="315">education</text>
+    <text x="24" y="470">subjects (cards stacked)</text>
+    <text x="24" y="685">activities (stacked groups)</text>
+    <text x="24" y="920">projects</text>
+    <text x="24" y="1045">plans</text>
+    <text x="24" y="1130">contact form (full width fields)</text>
+    <text x="270" y="1284">Send</text>
+    <text x="24" y="1335">privacy</text>
+    <text x="24" y="1396" font-size="11">no horizontal scroll at 375 px</text>
+  </g>
+</svg>

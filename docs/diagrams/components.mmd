@@ -1,0 +1,34 @@
+%% Component diagram (browser, hosting, database)
+flowchart LR
+  subgraph Browser
+    html["index.html<br/>8 sections, data-i18n keys"]
+    css["css/style.css<br/>custom properties, mobile-first"]
+    i18n["js/i18n.js<br/>dict kk / ru / en"]
+    app["js/app.js<br/>applyLang, nav, form"]
+    parts["js/particles.js<br/>scroll morph"]
+    shapes["js/shapes.js<br/>sampleShape()"]
+    three["vendor/three.module.min.js<br/>(MIT)"]
+    ls[("localStorage<br/>lang")]
+  end
+  subgraph InfinityFree["InfinityFree (HTTPS, PHP 8)"]
+    ht[".htaccess<br/>HTTPS redirect, headers, 404"]
+    csrf["api/csrf.php"]
+    contact["api/contact.php"]
+    lib["api/lib.php<br/>validate_contact, db, json_out"]
+    cfg["api/config.php<br/>(not in git)"]
+  end
+  db[("MySQL<br/>messages")]
+  html --> css
+  html --> app
+  app --> i18n
+  app --> ls
+  app -. lazy import .-> parts
+  parts --> shapes
+  parts --> three
+  shapes --> three
+  app -- fetch --> csrf
+  app -- fetch POST --> contact
+  contact --> lib
+  csrf --> lib
+  lib --> cfg
+  lib --> db

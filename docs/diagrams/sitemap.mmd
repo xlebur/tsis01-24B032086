@@ -1,0 +1,15 @@
+%% Sitemap: one page with eight anchored sections, plus the 404 page and the form API
+flowchart TD
+  root["https://omar-urazakov.site.je/<br/>index.html"]
+  root --> intro["#intro<br/>data-section=intro"]
+  root --> education["#education"]
+  root --> subjects["#subjects"]
+  root --> activities["#activities"]
+  root --> projects["#projects"]
+  root --> plans["#plans"]
+  root --> contact["#contact<br/>(contact form)"]
+  root --> privacy["#privacy"]
+  root -.-> e404["404.html<br/>(any unknown URL)"]
+  contact -.->|fetch| csrf["api/csrf.php<br/>GET token"]
+  contact -.->|fetch POST| api["api/contact.php"]
+  langs["Language buttons kk / ru / en<br/>+ ?lang= parameter"] --- root

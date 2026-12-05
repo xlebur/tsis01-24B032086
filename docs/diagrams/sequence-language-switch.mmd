@@ -1,0 +1,20 @@
+%% Sequence: visitor switches language
+sequenceDiagram
+  actor V as Visitor
+  participant B as Language button (data-testid=lang-kk)
+  participant A as app.js
+  participant D as i18n.js (dict)
+  participant DOM as Page DOM
+  participant LS as localStorage
+  V->>B: click KK
+  B->>A: applyLang("kk")
+  A->>A: remember scrollY
+  A->>D: dict.kk
+  D-->>A: texts by key
+  A->>DOM: html lang = "kk", title, meta description
+  A->>DOM: replace [data-i18n] text and [data-i18n-attr] attributes
+  A->>DOM: aria-pressed on buttons
+  A->>LS: lang = "kk"
+  A->>DOM: dispatch "langchange" {lang: "kk"}
+  A->>DOM: scrollTo(saved scrollY)
+  DOM-->>V: same place on the page, now in Kazakh

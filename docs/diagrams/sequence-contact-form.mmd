@@ -1,0 +1,28 @@
+%% Sequence: visitor sends the contact form
+sequenceDiagram
+  actor V as Visitor
+  participant A as app.js
+  participant C as api/csrf.php
+  participant P as api/contact.php
+  participant L as api/lib.php
+  participant DB as MySQL (InfinityFree)
+  A->>C: GET (on page load)
+  C-->>A: {token} (stored in PHP session)
+  V->>A: fill name, email, message, press Send
+  A->>A: client validation (HTML5 + messages from i18n.js)
+  alt invalid on client
+    A-->>V: localized error next to the field
+  else valid
+    A->>P: POST JSON {name, email, message, website, token, lang}
+    P->>P: method == POST? token matches? honeypot empty? not rate limited?
+    P->>L: validate_contact(input)
+    alt errors
+      P-->>A: 422 {errors:[codes]}
+      A-->>V: localized errors by code
+    else ok
+      P->>DB: INSERT via prepared statement
+      DB-->>P: ok
+      P-->>A: 200 {ok:true}
+      A-->>V: success message in current language
+    end
+  end
