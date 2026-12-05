@@ -92,7 +92,22 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .logo .prompt { color: var(--accent); }
 
-.nav { order: 3; width: 100%; }
+.menu-btn {
+  min-width: 2.75rem;
+  min-height: 2.25rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.menu-btn[aria-expanded="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+
+.nav { order: 3; width: 100%; display: none; }
+.nav.is-open { display: block; padding-bottom: var(--space-2); }
+.nav.is-open ul { flex-direction: column; gap: var(--space-2); }
 .nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -213,7 +228,9 @@ h3 { font-size: 1.05rem; }
 }
 
 @media (min-width: 768px) {
-  .nav { order: 0; width: auto; margin-left: var(--space-4); }
+  .menu-btn { display: none; }
+  .nav, .nav.is-open { display: block; order: 0; width: auto; margin-left: var(--space-4); padding-bottom: 0; }
+  .nav.is-open ul { flex-direction: row; gap: var(--space-1) var(--space-3); }
   .cards { grid-template-columns: repeat(2, 1fr); }
 }
 

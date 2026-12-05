@@ -20,9 +20,10 @@ export function resolveInitialLang(search, stored, navLang) {
 export function applyLang(lang) {
   if (!LANGS.includes(lang)) lang = DEFAULT_LANG;
   const t = dict[lang];
+  const titleKey = document.documentElement.dataset.titleKey || 'meta.title';
 
   document.documentElement.lang = lang;
-  document.title = t['meta.title'];
+  document.title = t[titleKey];
   document.querySelector('meta[name="description"]')?.setAttribute('content', t['meta.description']);
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -45,14 +46,55 @@ export function applyLang(lang) {
   document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
 }
 
+/**
+ * The section the reader is looking at: the first one that shows more than a thin strip below the header.
+ * (After an anchor jump, scroll-padding leaves a few pixels of the previous section visible; that strip is ignored.)
+ */
+const MIN_VISIBLE_PX = 48;
+function anchorSection() {
+  const sections = [...document.querySelectorAll('[data-section]')];
+  const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+  return sections.find((s) => s.getBoundingClientRect().bottom > headerBottom + MIN_VISIBLE_PX) || null;
+}
+
+/** Switches language without moving the reader: the section at the top stays exactly where it was. */
+function switchLang(lang) {
+  const anchor = anchorSection();
+  const before = anchor?.getBoundingClientRect().top;
+  applyLang(lang);
+  if (anchor) {
+    const shift = anchor.getBoundingClientRect().top - before;
+    if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+  }
+}
+
 function readStored() {
   try { return localStorage.getItem(STORAGE_KEY); } catch { return null; }
 }
 
+function initMenu() {
+  const button = document.querySelector('[data-testid="menu"]');
+  const nav = document.getElementById('nav');
+  if (!button || !nav) return;
+  const setOpen = (open) => {
+    button.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+  };
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+}
+
 function init() {
   document.querySelectorAll('[data-lang]').forEach((btn) => {
-    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    btn.addEventListener('click', () => switchLang(btn.dataset.lang));
   });
+  initMenu();
   applyLang(resolveInitialLang(location.search, readStored(), navigator.language));
 }
 

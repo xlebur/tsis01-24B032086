@@ -15,6 +15,10 @@
   <header class="site-header">
     <a class="logo" href="#intro"><span class="prompt" aria-hidden="true">~/</span>omar</a>
 
+    <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="nav">
+      <span aria-hidden="true">☰</span><span class="visually-hidden" data-i18n="menu.label">Меню</span>
+    </button>
+
     <nav id="nav" class="nav" aria-label="Разделы сайта" data-i18n-attr="aria-label:nav.label">
       <ul>
         <li><a href="#intro" data-i18n="nav.intro">Обо мне</a></li>
@@ -29,9 +33,9 @@
     </nav>
 
     <div class="langs" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label">
-      <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
-      <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
-      <button type="button" data-testid="lang-en" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" aria-pressed="false">KK<span class="visually-hidden"> Қазақша</span></button>
+      <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" aria-pressed="true">RU<span class="visually-hidden"> Русский</span></button>
+      <button type="button" data-testid="lang-en" data-lang="en" lang="en" aria-pressed="false">EN<span class="visually-hidden"> English</span></button>
     </div>
   </header>
 
