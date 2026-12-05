@@ -15,6 +15,9 @@ ErrorDocument 404 /404.html
 
 AddDefaultCharset utf-8
 AddType text/javascript .js .mjs
+AddType image/webp .webp
+AddType video/webm .webm
+AddType video/mp4 .mp4
 
 <IfModule mod_headers.c>
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Омар — IT-студент КБТУ на пути в кибербезопасность</title>
+  <title>Omar Urazakov — IT-студент КБТУ на пути в кибербезопасность</title>
   <meta name="description" content="Личный сайт Омара: студент 3 курса КБТУ (информационные технологии), кибербезопасность, видео, 3D и студенческие проекты.">
   <meta name="color-scheme" content="dark">
   <link rel="stylesheet" href="css/style.css">
@@ -44,7 +44,10 @@
   <main id="main" tabindex="-1">
     <section id="intro" data-section="intro" class="section intro" aria-labelledby="intro-h">
       <p class="cmd" aria-hidden="true">$ whoami</p>
-      <p class="name" data-i18n="intro.name">Омар</p>
+      <div class="whoami">
+        <img class="avatar" src="media/avatar.webp" width="320" height="320" alt="Фото: Омар Уразаков" data-i18n-attr="alt:intro.photo.alt" decoding="async" fetchpriority="high">
+        <p class="name" data-i18n="intro.name">Omar Urazakov</p>
+      </div>
       <h1 id="intro-h" data-i18n="intro.title">Студент IT, который идёт в кибербезопасность.</h1>
       <p class="lead" data-i18n="intro.lead">3 курс КБТУ. Сам подбираю элективы по кибербезопасности, а вне учёбы снимаю и монтирую видео, моделирую в Blender и строю студенческие проекты.</p>
       <p class="cmd" aria-hidden="true">$ ls ~/sides</p>
@@ -135,7 +138,43 @@
     <section id="projects" data-section="projects" class="section" aria-labelledby="projects-h">
       <p class="cmd" aria-hidden="true">$ ls projects/</p>
       <h2 id="projects-h" data-i18n="proj.title">Проекты</h2>
-      <p class="muted" data-i18n="proj.soon">Список проектов скоро появится.</p>
+      <h3 class="sub" data-i18n="proj.code">Программные проекты</h3>
+      <div class="cards">
+        <article class="card project">
+          <h4 data-i18n="proj.hub.name">Файловый хаб</h4>
+          <p data-i18n="proj.hub.text"></p>
+        </article>
+        <article class="card project">
+          <h4 data-i18n="proj.trainer.name">Тренер по шахматам и пианино</h4>
+          <p data-i18n="proj.trainer.text"></p>
+        </article>
+        <article class="card project">
+          <h4 data-i18n="proj.edu.name">Удобная учебная платформа</h4>
+          <p data-i18n="proj.edu.text"></p>
+        </article>
+      </div>
+      <h3 class="sub" id="works-h" data-i18n="proj.3d">3D в Blender</h3>
+      <p class="muted" data-i18n="proj.3d.note"></p>
+      <div class="works">
+          <figure class="work">
+            <img src="media/eye.webp" width="1280" height="720" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:work.eye.alt">
+            <figcaption data-i18n="work.eye"></figcaption>
+          </figure>
+          <figure class="work">
+            <video width="1280" height="720" poster="media/hex-head.webp" muted loop playsinline controls preload="none" data-autoplay aria-labelledby="work-hex-head">
+              <source data-src="media/hex-head.webm" type="video/webm">
+              <source data-src="media/hex-head.mp4" type="video/mp4">
+            </video>
+            <figcaption id="work-hex-head" data-i18n="work.hex"></figcaption>
+          </figure>
+          <figure class="work">
+            <video width="1280" height="720" poster="media/flower.webp" muted loop playsinline controls preload="none" data-autoplay aria-labelledby="work-flower">
+              <source data-src="media/flower.webm" type="video/webm">
+              <source data-src="media/flower.mp4" type="video/mp4">
+            </video>
+            <figcaption id="work-flower" data-i18n="work.flower"></figcaption>
+          </figure>
+      </div>
     </section>
 
     <section id="plans" data-section="plans" class="section" aria-labelledby="plans-h">

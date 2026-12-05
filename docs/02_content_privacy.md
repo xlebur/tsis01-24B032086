@@ -26,14 +26,17 @@ Every text item exists in all three languages in `src/js/i18n.js`. The **Source*
 | 18 | Navigation labels, button labels, page title and meta description, 404 page | all | ✔ | ✔ | ✔ | Written for this site | Omar |
 | 19 | Particle shapes (lock, camera, volleyball, chess knight) | background | n/a | n/a | n/a | Generated in code for this site (`src/js/shapes.js`) | Omar |
 | 20 | Three.js library | background | n/a | n/a | n/a | three.js authors | MIT licence, see [`LICENSES.md`](../LICENSES.md) |
+| 21 | Photo of Omar (`src/media/avatar.webp`) | intro | alt ✔ | alt ✔ | alt ✔ | Provided by Omar for this site on 2026-12-05; re-encoded to 320×320 WebP with all metadata (EXIF, GPS) removed | Omar |
+| 22 | Software project names and one-line descriptions (file hub, chess and piano trainer, learning platform) | projects | ✔ | ✔ | ✔ | Omar's own list, 2026-12-05; descriptions written from it without adding features or status | Omar |
+| 23 | 3D works: iris render, glowing-hexagon head animation, flower animation (`src/media/eye.*`, `hex-head.*`, `flower.*`) | projects | ✔ | ✔ | ✔ | Omar's own Blender renders, re-encoded for the web (WebM + MP4, WebP posters, metadata removed) | Omar |
 
-The site uses **no photographs, certificates or third-party icons** at this time. If any are added, each gets a row here and in `LICENSES.md` with its source, owner and licence before release.
+The only photograph is Omar's own portrait (row 21), added at his request. The 3D media are his own renders (row 23). The site uses **no certificates or third-party images or icons**. Anything added later gets a row here and in `LICENSES.md` with its source, owner and licence before release.
 
 ## Public / private / omitted
 
 | Personal detail | Classification | Reason |
 |---|---|---|
-| First name and surname | Public (exact display form pending from Omar) | Needed to identify the site's owner. |
+| First name and surname | Public, shown as **Omar Urazakov** (Omar's chosen form, 2026-12-05) | Needed to identify the site's owner. |
 | University, school, major, year of study | Public | Required by the assignment. Not sensitive. |
 | Previous school and city (Atyrau) | Public | Required by the assignment. A city is not an address. |
 | Roles in organisations and the lyceum | Public | Omar's own roles, stated by him. |
@@ -41,7 +44,7 @@ The site uses **no photographs, certificates or third-party icons** at this time
 | Telegram username, GitHub username | Public | Professional contact channels chosen by Omar. |
 | Personal email address | **Private** | Not shown. Visitors use the contact form instead. |
 | Student ID | **Private** on the site / public in the repo name | The course requires the repository to be named `tsis01-<StudentID>`. The site itself does not show it. |
-| Photo of Omar | **Omitted** (decision pending) | Omar has not decided yet. If added, it will be a photo he took or owns. |
+| Photo of Omar | **Public** (his decision, 2026-12-05) | One small portrait in the intro. EXIF and GPS data were stripped before publishing; an automated test (`tests/content.spec.js`) fails if any image in `src/media` carries EXIF. |
 | Phone number, home address | **Omitted** | Forbidden by the assignment. Not needed. |
 | Grades, transcripts, documents, certificates | **Omitted** | Forbidden by the assignment. |
 | Names or photos of other people (team-mates, organisation members) | **Omitted** | No permission collected. Not needed. |

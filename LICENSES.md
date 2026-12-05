@@ -6,6 +6,8 @@
 | Particle shapes (lock, camera, volleyball, chess knight) | Generated in code for this site (`src/js/shapes.js`) | Omar | Original work |
 | Website text (kk, ru, en) | Written for this site from Omar's own statements; AI-assisted drafting, reviewed by Omar | Omar | Original work |
 | Diagrams (`docs/diagrams/*`) | Written for this project | Omar | Original work |
+| Portrait photo (`src/media/avatar.webp`) | Provided by Omar; metadata removed | Omar | All rights reserved, used on this site with his consent |
+| 3D renders and animations (`src/media/eye.webp`, `hex-head.*`, `flower.*`) | Omar's own Blender work (the head animation is built on Blender's built-in Suzanne mesh) | Omar | All rights reserved |
 | esbuild 0.27 (build tool only, not deployed) | https://github.com/evanw/esbuild | Evan Wallace | MIT |
 | Mermaid CLI (documentation only, not deployed) | https://github.com/mermaid-js/mermaid-cli | Mermaid contributors | MIT |
 | Playwright (tests only, not deployed) | https://github.com/microsoft/playwright | Microsoft | Apache-2.0 |

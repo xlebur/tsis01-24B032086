@@ -186,6 +186,16 @@ h3 { font-size: 1.05rem; }
 
 .intro { padding-top: var(--space-6); min-height: 70vh; }
 
+.whoami { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg-raised);
+}
+
 .sides {
   display: flex;
   flex-wrap: wrap;
@@ -216,6 +226,24 @@ h3 { font-size: 1.05rem; }
 .card p { margin: 0 0 var(--space-2); }
 .card p:last-child { margin-bottom: 0; }
 .card ul { margin: 0; padding-left: 1.1rem; }
+.card h4 { margin: 0 0 var(--space-2); font-size: 1rem; }
+
+/* Projects: sub-headings in terminal style, 3D works as 16:9 media with captions. */
+.sub { margin-top: var(--space-5); font-family: var(--font-mono); }
+.sub::before { content: "> "; color: var(--accent); }
+.works { display: grid; gap: var(--space-4); grid-template-columns: 1fr; margin-top: var(--space-3); }
+.work { margin: 0; }
+.work img, .work video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.work figcaption { margin-top: var(--space-2); font: 0.9rem var(--font-mono); color: var(--muted); }
 
 .links { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
 .links a { font-family: var(--font-mono); }

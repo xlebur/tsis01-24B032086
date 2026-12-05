@@ -26,7 +26,7 @@ export default defineConfig({
   webServer: live
     ? undefined
     : {
-        command: 'php -S 127.0.0.1:8080 -t src',
+        command: 'php -S 127.0.0.1:8080 -t src tests/router.php', // router: Range requests for video, like Apache
         port: 8080,
         reuseExistingServer: false,
         timeout: 20_000,

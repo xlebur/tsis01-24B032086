@@ -44,7 +44,13 @@ if ($errors !== []) {
 $lang = in_array($in['lang'] ?? null, SITE_LANGS, true) ? $in['lang'] : 'ru';
 
 try {
-    $stmt = db()->prepare(
+    $pdo = db();
+    $recent = $pdo->prepare('SELECT COUNT(*) FROM messages WHERE created_at > :since');
+    $recent->execute([':since' => gmdate('Y-m-d H:i:s', time() - GLOBAL_WINDOW_SECONDS)]);
+    if ((int) $recent->fetchColumn() >= GLOBAL_LIMIT) {
+        json_out(429, ['ok' => false, 'errors' => ['rate_limited']]);
+    }
+    $stmt = $pdo->prepare(
         'INSERT INTO messages (name, email, message, lang, created_at) VALUES (:name, :email, :message, :lang, :created_at)'
     );
     $stmt->execute([

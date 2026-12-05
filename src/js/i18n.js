@@ -5,7 +5,7 @@ export const DEFAULT_LANG = 'ru';
 
 export const dict = {
   ru: {
-    'meta.title': 'Омар — IT-студент КБТУ на пути в кибербезопасность',
+    'meta.title': 'Omar Urazakov — IT-студент КБТУ на пути в кибербезопасность',
     'meta.description': 'Личный сайт Омара: студент 3 курса КБТУ (информационные технологии), кибербезопасность, видео, 3D и студенческие проекты.',
     'skip': 'Перейти к содержимому',
     'nav.label': 'Разделы сайта',
@@ -24,7 +24,7 @@ export const dict = {
     '404.text': 'Возможно, ссылка устарела или в адресе опечатка.',
     '404.home': 'На главную',
 
-    'intro.name': 'Омар',
+    'intro.name': 'Omar Urazakov',
     'intro.title': 'Студент IT, который идёт в кибербезопасность.',
     'intro.lead': '3 курс КБТУ. Сам подбираю элективы по кибербезопасности, а вне учёбы снимаю и монтирую видео, моделирую в Blender и строю студенческие проекты.',
     'intro.sides': 'Мои стороны',
@@ -64,7 +64,20 @@ export const dict = {
     'act.sport.list': 'Волейбол · футбол · шахматы',
 
     'proj.title': 'Проекты',
-    'proj.soon': 'Список проектов скоро появится.',
+    'intro.photo.alt': 'Фото: Омар Уразаков',
+    'proj.code': 'Программные проекты',
+    'proj.hub.name': 'Файловый хаб',
+    'proj.hub.text': 'Доступ к файлам моего компьютера с телефона или ноутбука.',
+    'proj.trainer.name': 'Тренер по шахматам и пианино',
+    'proj.trainer.text': 'Приложение для тренировок в шахматах и игре на пианино.',
+    'proj.edu.name': 'Удобная учебная платформа',
+    'proj.edu.text': 'Учебная платформа, которой студентам удобнее пользоваться.',
+    'proj.3d': '3D в Blender',
+    'proj.3d.note': 'Рендеры и анимации, которые я сделал в Blender.',
+    'work.eye': 'Глаз: макро-рендер радужки',
+    'work.eye.alt': 'Крупный план красной радужки глаза с волокнами, 3D-рендер',
+    'work.hex': 'Голова из светящихся сот',
+    'work.flower': 'Цветы, которые вырастают в снегу',
 
     'plans.title': 'Планы',
     'plans.text': 'Дальше — кибербезопасность. Направление, которое я выбрал, — тестирование на проникновение (pentest): находить уязвимости раньше, чем ими воспользуются.',
@@ -94,11 +107,11 @@ export const dict = {
     'privacy.form': 'Если вы пишете через форму обратной связи, сохраняются только имя, email, текст сообщения, язык и время отправки. Сообщения хранятся в базе данных на хостинге, их вижу только я, они не публикуются и никому не передаются.',
     'privacy.delete': 'Чтобы удалить своё сообщение, напишите мне в Telegram — я удалю его из базы.',
 
-    'footer.text': '© 2026 Омар · сайт сделан для TSIS #01, Software Engineering, КБТУ',
+    'footer.text': '© 2026 Omar Urazakov · сайт сделан для TSIS #01, Software Engineering, КБТУ',
   },
 
   kk: {
-    'meta.title': 'Омар — киберқауіпсіздікке бет алған ҚБТУ IT студенті',
+    'meta.title': 'Omar Urazakov — киберқауіпсіздікке бет алған ҚБТУ IT студенті',
     'meta.description': 'Омардың жеке сайты: ҚБТУ-дың 3-курс студенті (ақпараттық технологиялар), киберқауіпсіздік, бейне, 3D және студенттік жобалар.',
     'skip': 'Мазмұнға өту',
     'nav.label': 'Сайт бөлімдері',
@@ -117,7 +130,7 @@ export const dict = {
     '404.text': 'Сілтеме ескірген немесе мекенжайда қате болуы мүмкін.',
     '404.home': 'Басты бетке',
 
-    'intro.name': 'Омар',
+    'intro.name': 'Omar Urazakov',
     'intro.title': 'Киберқауіпсіздікке бет алған IT студенті.',
     'intro.lead': 'ҚБТУ, 3-курс. Киберқауіпсіздік бойынша элективтерді өзім таңдаймын, ал оқудан тыс бейне түсіріп, монтаждаймын, Blender-де модельдеймін және студенттік жобалар жасаймын.',
     'intro.sides': 'Менің қырларым',
@@ -157,7 +170,20 @@ export const dict = {
     'act.sport.list': 'Волейбол · футбол · шахмат',
 
     'proj.title': 'Жобалар',
-    'proj.soon': 'Жобалар тізімі жақында қосылады.',
+    'intro.photo.alt': 'Фото: Омар Уразаков',
+    'proj.code': 'Бағдарламалық жобалар',
+    'proj.hub.name': 'Файл хабы',
+    'proj.hub.text': 'Компьютерімдегі файлдарға телефоннан немесе ноутбуктан қол жеткізу.',
+    'proj.trainer.name': 'Шахмат пен фортепиано жаттықтырушысы',
+    'proj.trainer.text': 'Шахмат пен фортепианода ойнауды жаттықтыруға арналған қосымша.',
+    'proj.edu.name': 'Ыңғайлы оқу платформасы',
+    'proj.edu.text': 'Студенттерге қолдануға ыңғайлырақ оқу платформасы.',
+    'proj.3d': 'Blender-дегі 3D',
+    'proj.3d.note': 'Blender-де өзім жасаған рендерлер мен анимациялар.',
+    'work.eye': 'Көз: нұрлы қабықтың макро-рендері',
+    'work.eye.alt': 'Көздің талшықты қызыл нұрлы қабығы жақын планда, 3D-рендер',
+    'work.hex': 'Жарқыраған ұяшықтардан жасалған бас',
+    'work.flower': 'Қар ішінде өсіп шығатын гүлдер',
 
     'plans.title': 'Жоспарлар',
     'plans.text': 'Алда — киберқауіпсіздік. Мен таңдаған бағыт — енуге тестілеу (pentest): осалдықтарды біреу пайдаланбай тұрып табу.',
@@ -187,11 +213,11 @@ export const dict = {
     'privacy.form': 'Кері байланыс формасы арқылы жазсаңыз, тек атыңыз, email, хабарлама мәтіні, тіл және жіберілген уақыт сақталады. Хабарламалар хостингтегі дерекқорда сақталады, оларды тек мен көремін, олар жарияланбайды және ешкімге берілмейді.',
     'privacy.delete': 'Хабарламаңызды жою үшін маған Telegram-да жазыңыз — мен оны дерекқордан өшіремін.',
 
-    'footer.text': '© 2026 Омар · сайт TSIS #01 үшін жасалған, Software Engineering, ҚБТУ',
+    'footer.text': '© 2026 Omar Urazakov · сайт TSIS #01 үшін жасалған, Software Engineering, ҚБТУ',
   },
 
   en: {
-    'meta.title': 'Omar — KBTU IT student heading into cyber security',
+    'meta.title': 'Omar Urazakov — KBTU IT student heading into cyber security',
     'meta.description': 'Personal site of Omar: 3rd-year Information Technology student at KBTU, cyber security, video, 3D and student projects.',
     'skip': 'Skip to content',
     'nav.label': 'Site sections',
@@ -210,7 +236,7 @@ export const dict = {
     '404.text': 'The link may be out of date, or there is a typo in the address.',
     '404.home': 'Back to the home page',
 
-    'intro.name': 'Omar',
+    'intro.name': 'Omar Urazakov',
     'intro.title': 'An IT student heading into cyber security.',
     'intro.lead': '3rd year at KBTU. I pick my own cyber-security electives, and outside class I film and edit video, model in Blender and build student projects.',
     'intro.sides': 'My sides',
@@ -250,7 +276,20 @@ export const dict = {
     'act.sport.list': 'Volleyball · football · chess',
 
     'proj.title': 'Projects',
-    'proj.soon': 'The project list is coming soon.',
+    'intro.photo.alt': 'Photo: Omar Urazakov',
+    'proj.code': 'Software projects',
+    'proj.hub.name': 'File hub',
+    'proj.hub.text': 'Access to the files on my computer from a phone or a laptop.',
+    'proj.trainer.name': 'Chess and piano trainer',
+    'proj.trainer.text': 'An app for practising chess and the piano.',
+    'proj.edu.name': 'A friendlier learning platform',
+    'proj.edu.text': 'A learning platform that is easier for students to use.',
+    'proj.3d': '3D in Blender',
+    'proj.3d.note': 'Renders and animations I made in Blender.',
+    'work.eye': 'Eye: a macro render of an iris',
+    'work.eye.alt': 'Close-up of a red iris with fibres, 3D render',
+    'work.hex': 'A head made of glowing hexagons',
+    'work.flower': 'Flowers growing out of the snow',
 
     'plans.title': 'Plans',
     'plans.text': 'Next: cyber security. The direction I have chosen is penetration testing — finding vulnerabilities before someone else exploits them.',
@@ -280,6 +319,6 @@ export const dict = {
     'privacy.form': 'If you write through the contact form, only your name, email, message, language and the time are stored. Messages are kept in a database on the host, only I can read them, and they are never published or shared.',
     'privacy.delete': 'To have your message deleted, write to me on Telegram and I will remove it from the database.',
 
-    'footer.text': '© 2026 Omar · built for TSIS #01, Software Engineering, KBTU',
+    'footer.text': '© 2026 Omar Urazakov · built for TSIS #01, Software Engineering, KBTU',
   },
 };

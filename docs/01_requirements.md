@@ -71,7 +71,7 @@ In scope for release `v1.0`:
 - No admin page for messages. Omar reads them in phpMyAdmin.
 - No email sending (not available on the free host).
 - No blog, CMS or extra languages beyond kk/ru/en.
-- No personal photo for now (Omar's decision is pending; see `02_content_privacy.md`).
+- No photo gallery: one portrait in the intro only (Omar's decision, 2026-12-05; see `02_content_privacy.md`).
 
 ## Backlog and iterations
 

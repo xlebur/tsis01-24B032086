@@ -12,6 +12,9 @@ const EMAIL_MAX = 120;
 const MESSAGE_MIN = 10;
 const MESSAGE_MAX = 2000;
 const RATE_LIMIT_SECONDS = 60;
+// Site-wide cap: a bot that drops its cookie gets a new session, so count stored rows too.
+const GLOBAL_LIMIT = 20;
+const GLOBAL_WINDOW_SECONDS = 600;
 const BODY_MAX_BYTES = 20000;
 const SITE_LANGS = ['kk', 'ru', 'en'];
 
