@@ -1,12 +1,12 @@
 {
-  "student_id": "",
+  "student_id": "24B032086",
   "full_name": "",
   "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "site_url": "https://omar-urazakov.site.je",
+  "repo_url": "https://github.com/xlebur/tsis01-24B032086",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Claude Code (Anthropic)",
+  "vibe_project_url": "https://github.com/xlebur/tsis01-24B032086",
   "languages": [
     "kk",
     "ru",
