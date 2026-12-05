@@ -90,12 +90,24 @@ function initMenu() {
   });
 }
 
+/** Loads the particle cloud only after the page itself has loaded, so it never delays the content. */
+function initParticlesLater() {
+  const canvas = document.getElementById('particles');
+  if (!canvas) return;
+  const start = () => import('./particles.js')
+    .then((module) => module.initParticles(canvas))
+    .catch(() => { canvas.dataset.state = 'off'; });
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+}
+
 function init() {
   document.querySelectorAll('[data-lang]').forEach((btn) => {
     btn.addEventListener('click', () => switchLang(btn.dataset.lang));
   });
   initMenu();
   applyLang(resolveInitialLang(location.search, readStored(), navigator.language));
+  initParticlesLater();
 }
 
 init();

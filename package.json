@@ -7,12 +7,14 @@
     "serve": "php -S 127.0.0.1:8080 -t src",
     "test": "playwright test",
     "test:live": "cross-env BASE_URL=https://omar-urazakov.site.je playwright test --project=chromium",
-    "docs:check": "python -I tests/check_docs.py"
+    "docs:check": "python -I tests/check_docs.py",
+    "build:vendor": "esbuild tools/three-vendor.js --bundle --format=esm --minify --legal-comments=inline --outfile=src/vendor/three.module.min.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "cross-env": "^10.1.0",
+    "esbuild": "^0.27.7",
     "three": "^0.187.0"
   }
 }

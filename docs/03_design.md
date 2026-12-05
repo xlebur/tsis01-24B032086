@@ -118,12 +118,14 @@ For local development and automated tests the same PHP code runs against SQLite:
 - **Trade-off:** more code and more ways to fail (sessions, database), and Omar has to check phpMyAdmin for new messages because there are no notifications. Mitigation: the form is isolated, so if it broke, the rest of the site would still work.
 
 ### D4. Three.js served from our own domain instead of a CDN
-- **Decision:** `vendor/three.module.min.js` is a copy of the official npm build.
+- **Decision:** `vendor/three.module.min.js` is built from the official npm package (three 0.187.0) by `npm run build:vendor`.
+  - Three.js 0.187 ships no minified single file: `three.module.js` imports `three.core.js`, 2.1 MB together.
+  - esbuild bundles only the classes the particle cloud uses (`tools/three-vendor.js`) into one minified file of 553 KB (143 KB gzipped).
 - **Why:**
   - no third-party requests, so the privacy statement stays true;
   - a strict Content-Security-Policy (`script-src 'self'`);
   - no failure if a CDN is blocked.
-- **Trade-off:** about 0.7 MB more to upload, and no shared cache across sites. To protect first render, it is loaded lazily after the page `load` event.
+- **Trade-off:** about 0.55 MB more to upload, and no shared cache across sites. To protect first render, it is loaded lazily after the page `load` event.
 
 ## Reused components
 
