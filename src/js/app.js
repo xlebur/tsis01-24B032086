@@ -1,5 +1,6 @@
 // Language switching and page behaviour. All text comes from i18n.js.
 import { LANGS, DEFAULT_LANG, dict } from './i18n.js';
+import { initContactForm } from './contact-form.js';
 
 const STORAGE_KEY = 'lang';
 
@@ -106,6 +107,7 @@ function init() {
     btn.addEventListener('click', () => switchLang(btn.dataset.lang));
   });
   initMenu();
+  initContactForm(document.getElementById('contact-form'));
   applyLang(resolveInitialLang(location.search, readStored(), navigator.language));
   initParticlesLater();
 }

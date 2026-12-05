@@ -1,0 +1,12 @@
+# Only csrf.php and contact.php are endpoints. Helpers, configuration and the schema are never served.
+Options -Indexes
+
+<FilesMatch "^(lib\.php|config.*\.php|schema\.sql)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

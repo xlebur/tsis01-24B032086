@@ -152,6 +152,33 @@
         <li><a href="https://t.me/Urazakov_Omar" rel="noopener" target="_blank">Telegram · @Urazakov_Omar</a></li>
         <li><a href="https://github.com/xlebur" rel="noopener" target="_blank">GitHub · xlebur</a></li>
       </ul>
+
+      <form id="contact-form" class="form" action="api/contact.php" method="post" novalidate aria-labelledby="form-h">
+        <h3 id="form-h" data-i18n="form.title">Написать сообщение</h3>
+        <div class="field">
+          <label for="contact-name" data-i18n="form.name">Имя</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-name">
+          <p class="field-error" id="err-name" data-err-for="name"></p>
+        </div>
+        <div class="field">
+          <label for="contact-email" data-i18n="form.email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="err-email">
+          <p class="field-error" id="err-email" data-err-for="email"></p>
+        </div>
+        <div class="field">
+          <label for="contact-message" data-i18n="form.message">Сообщение</label>
+          <textarea id="contact-message" name="message" rows="5" maxlength="2000" required aria-describedby="form-hint err-message"></textarea>
+          <p class="hint" id="form-hint" data-i18n="form.hint">От 10 до 2000 символов.</p>
+          <p class="field-error" id="err-message" data-err-for="message"></p>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="contact-website">Website</label>
+          <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn" data-i18n="form.send">Отправить</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="hint" data-i18n="form.privacy">Как хранятся сообщения — в разделе «Приватность».</p>
+      </form>
     </section>
 
     <section id="privacy" data-section="privacy" class="section" aria-labelledby="privacy-h">

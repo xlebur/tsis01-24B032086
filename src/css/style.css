@@ -8,6 +8,7 @@
   --accent: #7cf29a;
   --accent-ink: #0b0f0c;
   --focus: #ffd166;
+  --error: #ff8f8f;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -218,6 +219,51 @@ h3 { font-size: 1.05rem; }
 
 .links { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
 .links a { font-family: var(--font-mono); }
+
+/* Contact form */
+.form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.form h3 { margin: 0; font-family: var(--font-mono); }
+.form h3::before { content: "> "; color: var(--accent); }
+.field { display: grid; gap: var(--space-1); }
+.field label { font: 600 0.9rem var(--font-mono); }
+.field input, .field textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input:hover, .field textarea:hover { border-color: var(--muted); }
+.field [aria-invalid="true"] { border-color: var(--error); }
+.field-error { margin: 0; min-height: 0; color: var(--error); font-size: 0.9rem; }
+.field-error:empty { display: none; }
+.hint { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.btn {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  font: 600 0.95rem var(--font-mono);
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.form-status { margin: 0; min-height: 1.6em; color: var(--error); }
+.form-status.is-ok { color: var(--accent); }
 
 /* Particle cloud: a faint full-screen background on small screens, a column on the right on wide ones. */
 .particles {
