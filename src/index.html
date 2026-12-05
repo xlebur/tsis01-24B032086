@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Омар — IT-студент КБТУ на пути в кибербезопасность</title>
+  <meta name="description" content="Личный сайт Омара: студент 3 курса КБТУ (информационные технологии), кибербезопасность, видео, 3D и студенческие проекты.">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <a class="logo" href="#intro"><span class="prompt" aria-hidden="true">~/</span>omar</a>
+
+    <nav id="nav" class="nav" aria-label="Разделы сайта" data-i18n-attr="aria-label:nav.label">
+      <ul>
+        <li><a href="#intro" data-i18n="nav.intro">Обо мне</a></li>
+        <li><a href="#education" data-i18n="nav.education">Образование</a></li>
+        <li><a href="#subjects" data-i18n="nav.subjects">Предметы</a></li>
+        <li><a href="#activities" data-i18n="nav.activities">Активности</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Проекты</a></li>
+        <li><a href="#plans" data-i18n="nav.plans">Планы</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Связь</a></li>
+        <li><a href="#privacy" data-i18n="nav.privacy">Приватность</a></li>
+      </ul>
+    </nav>
+
+    <div class="langs" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
+      <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+      <button type="button" data-testid="lang-en" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="intro" data-section="intro" class="section intro" aria-labelledby="intro-h">
+      <p class="cmd" aria-hidden="true">$ whoami</p>
+      <p class="name" data-i18n="intro.name">Омар</p>
+      <h1 id="intro-h" data-i18n="intro.title">Студент IT, который идёт в кибербезопасность.</h1>
+      <p class="lead" data-i18n="intro.lead">3 курс КБТУ. Сам подбираю элективы по кибербезопасности, а вне учёбы снимаю и монтирую видео, моделирую в Blender и строю студенческие проекты.</p>
+      <p class="cmd" aria-hidden="true">$ ls ~/sides</p>
+      <h2 class="visually-hidden" data-i18n="intro.sides">Мои стороны</h2>
+      <ul class="sides">
+        <li data-i18n="side.security">кибербезопасность</li>
+        <li data-i18n="side.video">видео и монтаж</li>
+        <li data-i18n="side.3d">3D в Blender</li>
+        <li data-i18n="side.community">студенческие организации</li>
+        <li data-i18n="side.sport">волейбол, футбол, шахматы</li>
+      </ul>
+    </section>
+
+    <section id="education" data-section="education" class="section" aria-labelledby="education-h">
+      <p class="cmd" aria-hidden="true">$ cat education.txt</p>
+      <h2 id="education-h" data-i18n="edu.title">Образование</h2>
+      <div class="cards">
+        <article class="card">
+          <h3 data-i18n="edu.kbtu.name">Казахстанско-Британский технический университет (КБТУ)</h3>
+          <p data-i18n="edu.kbtu.school">Школа информационных технологий и инженерии</p>
+          <p data-i18n="edu.kbtu.major">Специальность «Информационные технологии», 3 курс</p>
+          <p class="muted" data-i18n="edu.kbtu.note">Элективы подбираю сам — в сторону кибербезопасности.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="edu.school.name">Bilim Innovation Lyceum, Атырау</h3>
+          <p data-i18n="edu.school.years">10–11 классы</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="subjects" data-section="subjects" class="section" aria-labelledby="subjects-h">
+      <p class="cmd" aria-hidden="true">$ ls subjects/</p>
+      <h2 id="subjects-h" data-i18n="subj.title">Пройденные предметы</h2>
+      <p class="muted" data-i18n="subj.lead">Курсы, которые я уже закончил в КБТУ.</p>
+      <div class="cards">
+        <article class="card">
+          <h3 lang="en">Cyber Security Fundamentals</h3>
+          <p data-i18n="subj.csf">Основы информационной безопасности: угрозы, уязвимости, модели защиты и базовые меры.</p>
+        </article>
+        <article class="card">
+          <h3 lang="en">Algorithms and Data Structures</h3>
+          <p data-i18n="subj.ads">Классические структуры данных и алгоритмы и то, как оценивать их сложность.</p>
+        </article>
+        <article class="card">
+          <h3 lang="en">Applied Cryptography</h3>
+          <p data-i18n="subj.crypto">Криптография на практике: шифрование, хеширование, цифровые подписи и протоколы.</p>
+        </article>
+        <article class="card">
+          <h3 lang="en">Networks and Security</h3>
+          <p data-i18n="subj.netsec">Как устроены компьютерные сети и как их защищать.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="activities" data-section="activities" class="section" aria-labelledby="activities-h">
+      <p class="cmd" aria-hidden="true">$ ls activities/</p>
+      <h2 id="activities-h" data-i18n="act.title">Активности и увлечения</h2>
+      <div class="cards">
+        <article class="card" id="act-media">
+          <h3 data-i18n="act.now">Сейчас, в университете</h3>
+          <ul>
+            <li data-i18n="act.ote">Вице-президент óte entertainment</li>
+            <li data-i18n="act.jas">Сооснователь Jas Art Comedy</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 data-i18n="act.hobby">Увлечения</h3>
+          <ul>
+            <li data-i18n="act.hobby.video">Видеосъёмка, монтаж и кинематография</li>
+            <li data-i18n="act.hobby.3d">3D-моделирование в Blender</li>
+            <li data-i18n="act.hobby.ai">Vibe coding и большие языковые модели (LLM)</li>
+          </ul>
+        </article>
+        <article class="card" id="act-sport">
+          <h3 data-i18n="act.lyceum">В лицее</h3>
+          <ul>
+            <li data-i18n="act.media">Министр медиа (10–11 классы)</li>
+            <li data-i18n="act.captain">Капитан школьной волейбольной команды (11 класс)</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 data-i18n="act.sport">Спорт</h3>
+          <p data-i18n="act.sport.list">Волейбол · футбол · шахматы</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" data-section="projects" class="section" aria-labelledby="projects-h">
+      <p class="cmd" aria-hidden="true">$ ls projects/</p>
+      <h2 id="projects-h" data-i18n="proj.title">Проекты</h2>
+      <p class="muted" data-i18n="proj.soon">Список проектов скоро появится.</p>
+    </section>
+
+    <section id="plans" data-section="plans" class="section" aria-labelledby="plans-h">
+      <p class="cmd" aria-hidden="true">$ cat plans.txt</p>
+      <h2 id="plans-h" data-i18n="plans.title">Планы</h2>
+      <p class="lead" data-i18n="plans.text">Дальше — кибербезопасность. Направление, которое я выбрал, — тестирование на проникновение (pentest): находить уязвимости раньше, чем ими воспользуются.</p>
+    </section>
+
+    <section id="contact" data-section="contact" class="section" aria-labelledby="contact-h">
+      <p class="cmd" aria-hidden="true">$ ping omar</p>
+      <h2 id="contact-h" data-i18n="contact.title">Связь</h2>
+      <p data-i18n="contact.lead">Проще всего написать мне в Telegram. Мой код — на GitHub.</p>
+      <ul class="links">
+        <li><a href="https://t.me/Urazakov_Omar" rel="noopener" target="_blank">Telegram · @Urazakov_Omar</a></li>
+        <li><a href="https://github.com/xlebur" rel="noopener" target="_blank">GitHub · xlebur</a></li>
+      </ul>
+    </section>
+
+    <section id="privacy" data-section="privacy" class="section" aria-labelledby="privacy-h">
+      <p class="cmd" aria-hidden="true">$ cat privacy.md</p>
+      <h2 id="privacy-h" data-i18n="privacy.title">Приватность</h2>
+      <p data-i18n="privacy.shown">Сайт показывает только то, что я сам решил опубликовать: учёбу, роли, увлечения и публичные контакты. Телефона, адреса, оценок и документов здесь нет.</p>
+      <p data-i18n="privacy.stored">Аналитики и сторонних трекеров нет. В вашем браузере сохраняется только выбранный язык. Хостинг InfinityFree ставит технический cookie для защиты от ботов.</p>
+      <p data-i18n="privacy.form">Если вы пишете через форму обратной связи, сохраняются только имя, email, текст сообщения, язык и время отправки. Сообщения хранятся в базе данных на хостинге, их вижу только я, они не публикуются и никому не передаются.</p>
+      <p data-i18n="privacy.delete">Чтобы удалить своё сообщение, напишите мне в Telegram — я удалю его из базы.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.text">© 2026 Омар · сайт сделан для TSIS #01, Software Engineering, КБТУ</p>
+  </footer>
+</body>
+</html>
