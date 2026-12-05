@@ -1,1 +1,42 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch the language between Kazakh, Russian and English on every main page; switching updates all visible text, page metadata and the <html lang> attribute",high,1
+FR-02,FR,,"The intro section shows Omar's name, his current role (3rd-year IT student at KBTU heading into cyber security) and a one-line summary of his different sides",high,1
+FR-03,FR,,"The education section shows KBTU (School of Information Technology and Engineering, major Information Technology) and the previous school Bilim Innovation Lyceum, Atyrau",high,1
+FR-04,FR,,"The subjects section lists completed courses (Cyber Security Fundamentals, Algorithms and Data Structures, Applied Cryptography, Networks and Security) each with an accurate one-sentence description",high,1
+FR-05,FR,,"The activities section shows current roles (vice-president of óte entertainment, co-founder of Jas Art Comedy), lyceum roles (minister of media, volleyball team captain), hobbies (video, editing, cinematography, Blender, vibe coding and LLMs) and sports (volleyball, football, chess)",high,1
+FR-06,FR,,"The projects section presents selected projects with links only where they are safe to publish",high,1
+FR-07,FR,,"The plans section describes future study and career plans (cyber security, penetration testing)",medium,1
+FR-08,FR,,"The contact section offers a contact form (name, email, message) with validation messages in the current language, plus professional links (Telegram, GitHub)",high,2
+FR-09,FR,,"The privacy section states what personal data the site shows and collects, where form messages are stored, who can read them and how to ask for deletion",high,1
+FR-10,FR,,"A header navigation with anchor links reaches every section; on narrow screens the links are behind a menu button",high,1
+FR-11,FR,,"A particle cloud in the background follows the page while scrolling and morphs between shapes (lock, open lock, camera, volleyball, chess knight) that match the section in view",medium,2
+FR-12,FR,,"The chosen language is remembered between visits (localStorage) and can be set by a ?lang=kk|ru|en URL parameter",medium,1
+NFR-01,NFR,,"Responsiveness: the layout works at 375, 768 and 1280 px widths with no horizontal scrolling in any language",high,1
+NFR-02,NFR,,"Usability: language switching happens without a page reload and keeps the current scroll position; any section is reachable in at most one click from the header",high,1
+NFR-03,NFR,,"Accessibility: every image has alt text, all controls are keyboard-reachable with a visible focus style, colour contrast meets WCAG AA, and motion respects prefers-reduced-motion",high,1
+NFR-04,NFR,,"Privacy: no phone number, home address, grades, documents or private photos are published; the form stores only name, email, message, language and time",high,1
+NFR-05,NFR,,"Security: HTTPS only; CSRF token, server-side validation, honeypot and rate limit on the form; database access only through prepared statements; no secrets in the repository; security headers where the host allows",high,2
+NFR-06,NFR,,"Performance: the 3D library loads only after the first render; Lighthouse mobile performance score is at least 80",medium,2
+NFR-07,NFR,,"Maintainability: all user-visible text lives in one dictionary file (js/i18n.js); no inline scripts; colours and spacing come from CSS custom properties",medium,1
+NFR-08,NFR,,"Compatibility: the site works in current Chromium-based browsers, Firefox and Safari (WebKit), on desktop and mobile",medium,2
+US-01,US,FR-01,"As a visitor I want to read the site in Kazakh, Russian or English so that I understand all of it in my language",high,1
+AC-01,AC,US-01,"Given the home page in Russian, When I press the KK button, Then the <html lang> attribute becomes kk and all section text is shown in Kazakh",high,1
+AC-02,AC,US-01,"Given I switched the site to English, When I reload the page, Then the site is still shown in English",medium,1
+US-02,US,FR-03,"As a recruiter or teacher I want to see Omar's education and completed subjects so that I can judge his background",high,1
+AC-03,AC,US-02,"Given any of the three languages, When I open the education and subjects sections, Then I see KBTU, the major, Bilim Innovation Lyceum and the four courses with descriptions in that language",high,1
+US-03,US,FR-10,"As a mobile visitor I want a compact navigation so that I can move between sections on a small screen",high,1
+AC-04,AC,US-03,"Given a 375 px wide screen, When I press the menu button, Then the section links appear and the page has no horizontal scroll",high,1
+AC-05,AC,US-03,"Given the navigation is open, When I tap the Subjects link, Then the page scrolls to the subjects section",medium,1
+US-04,US,FR-08,"As a visitor I want to send Omar a message from the site so that I can contact him without seeing his private email",high,2
+AC-06,AC,US-04,"Given the site in Kazakh and a filled valid form, When I press Send, Then a success message in Kazakh appears and the message is stored in the database",high,2
+AC-07,AC,US-04,"Given the email field contains an invalid address, When I press Send, Then an error message in the current language appears next to the email field and nothing is stored",high,2
+US-05,US,FR-11,"As a visitor I want the hero animation to reflect Omar's different sides so that the site feels personal",medium,2
+AC-08,AC,US-05,"Given a desktop browser with WebGL, When I scroll to the activities section, Then the particle cloud takes the camera shape",medium,2
+AC-09,AC,US-05,"Given the operating system asks for reduced motion, When I open and scroll the page, Then the particles show one static shape and all content stays readable",high,2
+US-06,US,FR-09,"As a visitor I want to know how my data is handled so that I can trust the contact form",high,1
+AC-10,AC,US-06,"Given any of the three languages, When I open the privacy section, Then it states what is collected, where it is stored, who can read it and how to request deletion",high,1
+US-07,US,NFR-03,"As a keyboard user I want to reach every control without a mouse so that I can use the whole site",high,1
+AC-11,AC,US-07,"Given the page has just loaded, When I press Tab repeatedly, Then focus moves to the skip link, the language buttons, the navigation links and the form fields, and the focused element is visibly outlined",high,1
+US-08,US,FR-06,"As a visitor I want to see Omar's projects and plans so that I understand what he can do and where he is heading",high,1
+AC-12,AC,US-08,"Given the projects section, When I open any project link, Then it opens over HTTPS and does not lead to a broken page",high,1
+AC-13,AC,US-08,"Given any of the three languages, When I open the plans section, Then the plans are shown in that language",medium,1
