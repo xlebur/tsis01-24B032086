@@ -26,7 +26,8 @@ were checked with a Playwright script against the live site in all three languag
 | 2026-12-05 | Omar | Read the first version as a visitor | FAIL: terminal look, monospace text hard to read, cheap-looking and too fast particles → redesigned (T-15) |
 | 2026-12-06 | Omar | Re-read the redesigned version | PASS: kept the design, asked only for content additions (T-16) |
 | 2026-12-06 | Omar | Particles in Chrome on his PC | Did not move; cause: Windows "Animation effects" off → `prefers-reduced-motion`, intended static shape (T-17) |
-| — | a second person | Checklist on a phone | Not done before the deadline (T-18) |
+| 2026-12-06 | Omar | Live site on his phone: HTTPS padlock, KK/RU/EN, menu, video, contact form | PASS, all five (T-18) |
+| — | a second person | Checklist on a phone | Not done before the deadline (T-19) |
 | — | — | Video playback in Safari on a real device | Not done |
 
 ## Defects and corrections
