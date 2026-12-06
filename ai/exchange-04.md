@@ -64,7 +64,7 @@ The "bug" was not in the site: my own Windows setting asked for reduced motion. 
 
 ## Changes made
 
-None for the particles. Recorded as manual test T17 in `docs/tests.csv`.
+None for the particles. Recorded as manual test T-17 in `docs/tests.csv`.
 
 ## Verification sources
 

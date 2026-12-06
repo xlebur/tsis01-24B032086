@@ -50,7 +50,7 @@ Visible answer, verbatim:
 ## Output used
 
 The checks went into `docs/06_deployment.md` ("Checks on hosted site", "Hosting limitations"), `docs/04_testing.md`
-and `docs/tests.csv` (T03, T10, T12, T13, T14); commit `380ad21`.
+and `docs/tests.csv` (T-03, T-10, T-12, T-13, T-14); commit `380ad21`.
 
 ## Problems found
 

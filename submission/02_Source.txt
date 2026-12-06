@@ -1,2 +1,8 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/xlebur/tsis01-24B032086
+Release tag: v1.0
+Vibe platform project: https://github.com/xlebur/tsis01-24B032086 (Claude Code by Anthropic runs locally and has no cloud project page; the repository, ai/exchange-*.md and docs/05_ai_review.md are the project record)
+Vibe platform: Claude Code (Anthropic), model Claude Opus 5.5
+Website source: src/ (uploaded as-is to InfinityFree htdocs; api/config.php exists only on the server)
+Diagram sources: docs/diagrams/*.mmd, docs/diagrams/wireframe-*.svg
+Licenses: LICENSES.md
+Linked project code: https://github.com/xlebur/homehub, https://github.com/xlebur/ticket-bot

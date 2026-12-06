@@ -13,5 +13,10 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Manual test with another person: see docs/04_testing.md (T-18)",
+    "Video playback in Safari not checked on a real device",
+    "Free hosting: no HSTS header, JavaScript bot check on first request, 403 pages redirect to the host's error page",
+    "Particle cloud is a still shape when reduced motion is requested (by design)"
+  ]
 }

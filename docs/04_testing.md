@@ -16,17 +16,17 @@ Chromium and Firefox), and "videos play in view" in WebKit (Playwright's WebKit 
 backend). The twelve live skips are the form tests that write rows: on the live site the form is checked by hand so
 that no test data is stored there.
 
-Every acceptance criterion is mapped to a test in [`tests.csv`](tests.csv) (T01–T13). AC-03, AC-10, AC-12 and AC-13
+Every acceptance criterion is mapped to a test in [`tests.csv`](tests.csv) (T-01–T-13). AC-03, AC-10, AC-12 and AC-13
 were checked with a Playwright script against the live site in all three languages.
 
 ## Manual user testing
 
 | When | Who | What | Result |
 |---|---|---|---|
-| 2026-12-05 | Omar | Read the first version as a visitor | FAIL: terminal look, monospace text hard to read, cheap-looking and too fast particles → redesigned (T15) |
-| 2026-12-06 | Omar | Re-read the redesigned version | PASS: kept the design, asked only for content additions (T16) |
-| 2026-12-06 | Omar | Particles in Chrome on his PC | Did not move; cause: Windows "Animation effects" off → `prefers-reduced-motion`, intended static shape (T17) |
-| — | a second person | Checklist on a phone | Not done before the deadline (T18) |
+| 2026-12-05 | Omar | Read the first version as a visitor | FAIL: terminal look, monospace text hard to read, cheap-looking and too fast particles → redesigned (T-15) |
+| 2026-12-06 | Omar | Re-read the redesigned version | PASS: kept the design, asked only for content additions (T-16) |
+| 2026-12-06 | Omar | Particles in Chrome on his PC | Did not move; cause: Windows "Animation effects" off → `prefers-reduced-motion`, intended static shape (T-17) |
+| — | a second person | Checklist on a phone | Not done before the deadline (T-18) |
 | — | — | Video playback in Safari on a real device | Not done |
 
 ## Defects and corrections
@@ -52,7 +52,7 @@ were checked with a Playwright script against the live site in all three languag
 - **Abuse protection:** CSRF token, honeypot field, 60-second per-session limit, site-wide cap of 20 messages per
   10 minutes, prepared statements only.
 - **Secrets:** `api/config.php` exists only on the server and is git-ignored; direct requests to `config.php`,
-  `lib.php` and `schema.sql` return 403 on the live site (T14). No password or token was ever committed.
+  `lib.php` and `schema.sql` return 403 on the live site (T-14). No password or token was ever committed.
 - **Authentication:** the site has no login; messages are read only by Omar in phpMyAdmin behind the InfinityFree
   account.
 - **Failure handling:** without WebGL or if three.js fails to load, the page works without particles; database errors
