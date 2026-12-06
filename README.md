@@ -55,7 +55,7 @@ Details in [`docs/06_deployment.md`](docs/06_deployment.md).
 | `docs/` | requirements, privacy, design, testing, AI review, deployment, reflection, checkpoints, diagrams, evidence |
 | `ai/` | the six AI exchanges with exact prompts and responses |
 | `submission/` | report, source links, AI evidence, demo notes, presentation |
-| `tools/` | three.js bundle entry for `npm run build:vendor` |
+| `tools/` | three.js bundle entry (`npm run build:vendor`); `build_submission.py` + `print_pdf.mjs` build the two PDFs from `docs/` and `ai/`; `build_presentation.py` builds the slides |
 
 > This repository is public. Never commit passwords, tokens, test logins or private data.
 > Every hosting platform and public URL used in this project must work over HTTPS.
