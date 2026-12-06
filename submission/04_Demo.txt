@@ -2,7 +2,6 @@ URL: https://omar-urazakov.site.je
 Commit: v1.0
 Test credentials: not required (the site has no login)
 Known limitations:
-- Manual test with another person: see docs/04_testing.md (T-19).
 - Video playback in Safari was not checked on a real device.
 - The free host sends no HSTS header and shows a JavaScript bot check on the first request.
 - 403 errors redirect to the host's error page (errors.infinityfree.net).

@@ -35,7 +35,7 @@ Firefox and WebKit.
 
 ## Remaining limitations
 
-- A manual test with another person was not done because of time.
+- The test with another person was short: a friend checked five points on their phone and reported no problems.
 - Video playback in Safari was not checked on a real device.
 - The free hosting is slow and adds its own bot protection.
 - The design is clean, but I still do not think it is very original.

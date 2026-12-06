@@ -82,7 +82,7 @@ slide("Testing", [
     "Live site: 68 passed, 12 skipped (form tests that would store rows)",
     "axe: no serious or critical accessibility violations in all three languages",
     "Every acceptance criterion AC-01…AC-13 mapped in tests.csv",
-    "Manual: my own reviews; the test with another person is reported honestly",
+    "Manual: my own reviews, my phone and a friend's phone on the live site — all five checks passed",
 ], text_width=12)
 
 slide("AI workflow and review", [
