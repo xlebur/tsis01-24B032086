@@ -44,15 +44,21 @@ test.describe('particles', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await expect(canvas(page)).toHaveAttribute('data-state', 'animated', { timeout: 15_000 });
-    // Walk across the activities → projects border (ball → camera) in 10px steps and measure the morph zone.
+    // Walk across the activities → projects border (ball → camera) in 20px steps and measure the morph zone.
     const border = await page.evaluate(() => document.getElementById('projects').getBoundingClientRect().top + scrollY);
-    const morphing = [];
-    for (let y = border - 500; y <= border + 500; y += 10) {
-      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y - 900 * 0.3);
-      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-      const m = Number(await canvas(page).getAttribute('data-morph'));
-      if (m > 0 && m < 1) morphing.push(y);
-    }
+    // The walk runs inside the page in one call: a round trip per step is too slow for WebKit on Windows.
+    const morphing = await page.evaluate(async (from) => {
+      const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const el = document.getElementById('particles');
+      const hits = [];
+      for (let y = from - 500; y <= from + 500; y += 20) {
+        window.scrollTo({ top: y - 900 * 0.3, behavior: 'instant' });
+        await frame();
+        const m = Number(el.getAttribute('data-morph'));
+        if (m > 0 && m < 1) hits.push(y);
+      }
+      return hits;
+    }, border);
     expect(morphing.length).toBeGreaterThan(0);
     const zone = morphing[morphing.length - 1] - morphing[0];
     expect(zone).toBeGreaterThanOrEqual(900 / 3);

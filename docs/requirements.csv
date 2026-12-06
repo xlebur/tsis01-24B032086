@@ -3,7 +3,7 @@ FR-01,FR,,"Visitor can switch the language between Kazakh, Russian and English o
 FR-02,FR,,"The intro section shows Omar's name, his current role (3rd-year IT student at KBTU heading into cyber security) and a one-line summary of his different sides",high,1
 FR-03,FR,,"The education section shows KBTU (School of Information Technology and Engineering, major Information Technology) and the previous school Bilim Innovation Lyceum, Atyrau",high,1
 FR-04,FR,,"The subjects section lists completed courses (Cyber Security Fundamentals, Algorithms and Data Structures, Applied Cryptography, Networks and Security) each with an accurate one-sentence description",high,1
-FR-05,FR,,"The activities section shows current roles (vice-president of óte entertainment, co-founder of Jas Art Comedy), lyceum roles (minister of media, volleyball team captain), hobbies (video, editing, cinematography, Blender, vibe coding and LLMs) and sports (volleyball, football, chess)",high,1
+FR-05,FR,,"The activities section shows current roles (vice-president of óte entertainment, co-founder of Jas Art Comedy), lyceum roles (minister of media, volleyball team captain), hobbies (video, editing, cinematography, Blender, vibe coding and LLMs) and sports and games (volleyball, football, chess with a 2nd category, TETR.IO top 19 in Kazakhstan)",high,1
 FR-06,FR,,"The projects section presents selected projects with links only where they are safe to publish",high,1
 FR-07,FR,,"The plans section describes future study and career plans (cyber security, penetration testing)",medium,1
 FR-08,FR,,"The contact section offers a contact form (name, email, message) with validation messages in the current language, plus professional links (Telegram, GitHub)",high,2

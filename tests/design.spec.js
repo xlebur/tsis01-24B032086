@@ -62,4 +62,14 @@ test.describe('design', () => {
     expect(p.size).toBeGreaterThanOrEqual(17);
     expect(p.line).toBeGreaterThanOrEqual(1.5);
   });
+
+  for (const [width, perRow] of [[1440, 2], [768, 2], [390, 1]]) {
+    test(`3D works sit ${perRow} per row at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+      const tops = await page.locator('#projects .work').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+      expect(tops.length).toBe(6);
+      expect(tops.filter((t) => t === tops[0]).length).toBe(perRow);
+    });
+  }
 });

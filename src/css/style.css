@@ -405,6 +405,7 @@ p { margin: 0 0 var(--space-3); }
   .nav, .nav.is-open { display: block; order: 0; width: auto; margin-left: var(--space-5); padding-bottom: 0; }
   .nav.is-open ul { flex-direction: row; gap: var(--space-1) var(--space-4); }
   .cards { grid-template-columns: repeat(2, 1fr); }
+  .works { grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
   .section { padding: var(--space-7) 0; }
   .site-header { padding: var(--space-2) var(--space-4); }
 }

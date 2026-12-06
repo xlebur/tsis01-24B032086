@@ -40,7 +40,7 @@ export const dict = {
     'edu.kbtu.major': 'Специальность «Информационные технологии», 3 курс',
     'edu.kbtu.note': 'Элективы подбираю сам — в сторону кибербезопасности.',
     'edu.school.name': 'Bilim Innovation Lyceum, Атырау',
-    'edu.school.years': '10–11 классы',
+    'edu.school.years': '7–11 классы',
 
     'subj.title': 'Пройденные предметы',
     'subj.lead': 'Курсы, которые я уже закончил в КБТУ.',
@@ -60,8 +60,10 @@ export const dict = {
     'act.hobby.video': 'Видеосъёмка, монтаж и кинематография',
     'act.hobby.3d': '3D-моделирование в Blender',
     'act.hobby.ai': 'Vibe coding и большие языковые модели (LLM)',
-    'act.sport': 'Спорт',
+    'act.sport': 'Спорт и игры',
     'act.sport.list': 'Волейбол · футбол · шахматы',
+    'act.chess': 'Шахматы — 2-й разряд',
+    'act.tetrio': 'TETR.IO — топ-19 Казахстана',
 
     'proj.title': 'Проекты',
     'intro.photo.alt': 'Фото: Омар Уразаков',
@@ -78,6 +80,9 @@ export const dict = {
     'work.eye.alt': 'Крупный план красной радужки глаза с волокнами, 3D-рендер',
     'work.hex': 'Голова из светящихся сот',
     'work.flower': 'Цветы, которые вырастают в снегу',
+    'work.cookie.swarm': 'Печенье размножается',
+    'work.cookie.break': 'Печенье разлетается на куски',
+    'work.cookie.milk': 'Печенье падает в стакан молока',
 
     'plans.title': 'Планы',
     'plans.text': 'Дальше — кибербезопасность. Направление, которое я выбрал, — тестирование на проникновение (pentest): находить уязвимости раньше, чем ими воспользуются.',
@@ -146,7 +151,7 @@ export const dict = {
     'edu.kbtu.major': '«Ақпараттық технологиялар» мамандығы, 3-курс',
     'edu.kbtu.note': 'Элективтерді өзім таңдаймын — киберқауіпсіздік бағытында.',
     'edu.school.name': 'Bilim Innovation Lyceum, Атырау',
-    'edu.school.years': '10–11 сыныптар',
+    'edu.school.years': '7–11 сыныптар',
 
     'subj.title': 'Өтілген пәндер',
     'subj.lead': 'ҚБТУ-да аяқтаған курстарым.',
@@ -166,8 +171,10 @@ export const dict = {
     'act.hobby.video': 'Бейнетүсірілім, монтаж және кинематография',
     'act.hobby.3d': 'Blender-де 3D модельдеу',
     'act.hobby.ai': 'Vibe coding және үлкен тілдік модельдер (LLM)',
-    'act.sport': 'Спорт',
+    'act.sport': 'Спорт және ойындар',
     'act.sport.list': 'Волейбол · футбол · шахмат',
+    'act.chess': 'Шахмат — 2-разряд',
+    'act.tetrio': 'TETR.IO — Қазақстан бойынша топ-19',
 
     'proj.title': 'Жобалар',
     'intro.photo.alt': 'Фото: Омар Уразаков',
@@ -184,6 +191,9 @@ export const dict = {
     'work.eye.alt': 'Көздің талшықты қызыл нұрлы қабығы жақын планда, 3D-рендер',
     'work.hex': 'Жарқыраған ұяшықтардан жасалған бас',
     'work.flower': 'Қар ішінде өсіп шығатын гүлдер',
+    'work.cookie.swarm': 'Печенье көбейеді',
+    'work.cookie.break': 'Печенье бөлшектерге шашырайды',
+    'work.cookie.milk': 'Печенье бір стақан сүтке түседі',
 
     'plans.title': 'Жоспарлар',
     'plans.text': 'Алда — киберқауіпсіздік. Мен таңдаған бағыт — енуге тестілеу (pentest): осалдықтарды біреу пайдаланбай тұрып табу.',
@@ -252,7 +262,7 @@ export const dict = {
     'edu.kbtu.major': 'Major: Information Technology, 3rd year',
     'edu.kbtu.note': 'I choose my electives myself, leaning towards cyber security.',
     'edu.school.name': 'Bilim Innovation Lyceum, Atyrau',
-    'edu.school.years': 'Grades 10–11',
+    'edu.school.years': 'Grades 7–11',
 
     'subj.title': 'Completed subjects',
     'subj.lead': 'Courses I have already completed at KBTU.',
@@ -272,8 +282,10 @@ export const dict = {
     'act.hobby.video': 'Filming, video editing and cinematography',
     'act.hobby.3d': '3D modelling in Blender',
     'act.hobby.ai': 'Vibe coding and large language models (LLMs)',
-    'act.sport': 'Sport',
+    'act.sport': 'Sport and games',
     'act.sport.list': 'Volleyball · football · chess',
+    'act.chess': 'Chess — 2nd category (national ranking)',
+    'act.tetrio': 'TETR.IO — top 19 in Kazakhstan',
 
     'proj.title': 'Projects',
     'intro.photo.alt': 'Photo: Omar Urazakov',
@@ -290,6 +302,9 @@ export const dict = {
     'work.eye.alt': 'Close-up of a red iris with fibres, 3D render',
     'work.hex': 'A head made of glowing hexagons',
     'work.flower': 'Flowers growing out of the snow',
+    'work.cookie.swarm': 'Cookies multiplying',
+    'work.cookie.break': 'A cookie breaking into pieces',
+    'work.cookie.milk': 'A cookie dropping into a glass of milk',
 
     'plans.title': 'Plans',
     'plans.text': 'Next: cyber security. The direction I have chosen is penetration testing — finding vulnerabilities before someone else exploits them.',

@@ -9,7 +9,7 @@ Every text item exists in all three languages in `src/js/i18n.js`. The **Source*
 | 1 | Name and role (3rd-year IT student, KBTU, heading into cyber security) | intro | ✔ | ✔ | ✔ | Omar (2026-12-05) | Omar |
 | 2 | List of "sides": security, video, 3D, community | intro | ✔ | ✔ | ✔ | Omar (2026-12-05) | Omar |
 | 3 | KBTU, School of Information Technology and Engineering, major Information Technology | education | ✔ | ✔ | ✔ | Omar (2026-12-05) | Omar |
-| 4 | Bilim Innovation Lyceum, Atyrau (grades 10–11) | education | ✔ | ✔ | ✔ | Omar (2026-12-05) | Omar |
+| 4 | Bilim Innovation Lyceum, Atyrau (grades 7–11; corrected by Omar 2026-12-06) | education | ✔ | ✔ | ✔ | Omar (2026-12-05) | Omar |
 | 5 | Self-chosen cyber-security electives | education / subjects | ✔ | ✔ | ✔ | Omar (2026-12-05) | Omar |
 | 6 | Courses: Cyber Security Fundamentals, Algorithms and Data Structures, Applied Cryptography, Networks and Security | subjects | ✔ | ✔ | ✔ | Omar (2026-12-05) | Omar |
 | 7 | One-sentence description of each course | subjects | ✔ | ✔ | ✔ | Drafted by the AI from the course titles; **checked by Omar** against the real courses | Omar |
@@ -28,7 +28,8 @@ Every text item exists in all three languages in `src/js/i18n.js`. The **Source*
 | 20 | Three.js library | background | n/a | n/a | n/a | three.js authors | MIT licence, see [`LICENSES.md`](../LICENSES.md) |
 | 21 | Photo of Omar (`src/media/avatar.webp`) | intro | alt ✔ | alt ✔ | alt ✔ | Provided by Omar for this site on 2026-12-05; re-encoded to 320×320 WebP with all metadata (EXIF, GPS) removed | Omar |
 | 22 | Software project names and one-line descriptions (file hub, chess and piano trainer, learning platform) | projects | ✔ | ✔ | ✔ | Omar's own list, 2026-12-05; descriptions written from it without adding features or status | Omar |
-| 23 | 3D works: iris render, glowing-hexagon head animation, flower animation (`src/media/eye.*`, `hex-head.*`, `flower.*`) | projects | ✔ | ✔ | ✔ | Omar's own Blender renders, re-encoded for the web (WebM + MP4, WebP posters, metadata removed) | Omar |
+| 23 | 3D works: iris render, glowing-hexagon head animation, flower animation, three cookie shots — multiplying, breaking, dropping into milk (`src/media/eye.*`, `hex-head.*`, `flower.*`, `cookie-*.*`) | projects | ✔ | ✔ | ✔ | Omar's own Blender renders, re-encoded for the web (WebM + MP4, WebP posters, metadata removed) | Omar |
+| 24 | Chess: 2nd category; TETR.IO: top 19 in Kazakhstan | activities | ✔ | ✔ | ✔ | Omar (2026-12-06) | Omar |
 
 The only photograph is Omar's own portrait (row 21), added at his request. The 3D media are his own renders (row 23). The site uses **no certificates or third-party images or icons**. Anything added later gets a row here and in `LICENSES.md` with its source, owner and licence before release.
 

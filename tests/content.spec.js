@@ -24,15 +24,27 @@ test.describe('owner content', () => {
       await expect(page.locator('#projects [data-i18n="proj.soon"]')).toHaveCount(0);
 
       const works = page.locator('#projects .work');
-      await expect(works).toHaveCount(3);
-      await expect(works.locator('figcaption')).toHaveCount(3);
+      await expect(works).toHaveCount(6);
+      await expect(works.locator('figcaption')).toHaveCount(6);
+      for (const caption of await works.locator('figcaption').allTextContents()) expect(caption.trim()).not.toBe('');
+    });
+
+    test(`the lyceum years are grades 7–11 in ${lang}`, async ({ page }) => {
+      await page.goto(`/?lang=${lang}`);
+      await expect(page.locator('[data-i18n="edu.school.years"]')).toHaveText(/(^|\D)7–11(\D|$)/);
+    });
+
+    test(`chess rank and TETR.IO ranking are shown in ${lang}`, async ({ page }) => {
+      await page.goto(`/?lang=${lang}`);
+      await expect(page.locator('#activities [data-i18n="act.chess"]')).toHaveText(/(^|\D)2(\D|$)/);
+      await expect(page.locator('#activities [data-i18n="act.tetrio"]')).toHaveText(/TETR\.IO.*(^|\D)19(\D|$)/);
     });
   }
 
   test('3D videos: muted, inline, poster, lazy, no autoplay attribute', async ({ page }) => {
     await page.goto('/');
     const videos = page.locator('#projects video');
-    await expect(videos).toHaveCount(2);
+    await expect(videos).toHaveCount(5);
     for (const v of await videos.all()) {
       await expect(v).toHaveAttribute('poster', /\.(webp|jpg)$/);
       await expect(v).toHaveAttribute('preload', 'none');
@@ -45,7 +57,7 @@ test.describe('owner content', () => {
   test('video files are not requested until the video is near the screen', async ({ page }) => {
     await page.goto('/');
     const sources = page.locator('#projects video source');
-    await expect(sources).toHaveCount(4);
+    await expect(sources).toHaveCount(10);
     for (const src of await sources.all()) await expect(src).not.toHaveAttribute('src', /.+/);
     await page.locator('#projects video').first().scrollIntoViewIfNeeded();
     await expect(sources.first()).toHaveAttribute('src', /^media\/hex-head\.webm$/);
