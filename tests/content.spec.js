@@ -19,8 +19,15 @@ test.describe('owner content', () => {
       expect(await photo.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
 
       const projects = page.locator('#projects .project');
-      await expect(projects).toHaveCount(3);
+      await expect(projects).toHaveCount(2);
       for (const title of await projects.locator('h4').allTextContents()) expect(title.trim()).not.toBe('');
+      // Every software project links to its public source code.
+      for (const project of await projects.all()) {
+        const link = project.locator('a[href^="https://github.com/xlebur/"]');
+        await expect(link).toHaveCount(1);
+        await expect(link).not.toHaveText(/^\s*$/);
+      }
+      await expect(page.locator('[data-i18n^="proj.trainer"], [data-i18n^="proj.edu"]')).toHaveCount(0);
       await expect(page.locator('#projects [data-i18n="proj.soon"]')).toHaveCount(0);
 
       const works = page.locator('#projects .work');
@@ -38,6 +45,20 @@ test.describe('owner content', () => {
       await page.goto(`/?lang=${lang}`);
       await expect(page.locator('#activities [data-i18n="act.chess"]')).toHaveText(/(^|\D)2(\D|$)/);
       await expect(page.locator('#activities [data-i18n="act.tetrio"]')).toHaveText(/TETR\.IO.*(^|\D)19(\D|$)/);
+      await expect(page.locator('#activities a[data-i18n="act.tetrio"]')).toHaveAttribute('href', 'https://ch.tetr.io/u/xleby');
+    });
+
+    test(`football and volleyball results are shown in ${lang}`, async ({ page }) => {
+      await page.goto(`/?lang=${lang}`);
+      await expect(page.locator('#activities [data-i18n="act.football"]')).toHaveText(/(^|\D)2(\D|$)|two|екі|двукрат/i);
+      await expect(page.locator('#activities [data-i18n="act.volley"]')).toHaveText(/(^|\D)3|III|3rd/);
+      await expect(page.locator('#activities [data-i18n="act.volley"]')).toHaveText(/2024/);
+    });
+
+    test(`the geography olympiad silver is shown in ${lang}`, async ({ page }) => {
+      await page.goto(`/?lang=${lang}`);
+      await expect(page.locator('#activities [data-i18n="act.geo"]')).toHaveText(/географ|geograph/i);
+      await expect(page.locator('#activities [data-i18n="act.geo"]')).toHaveText(/серебр|күміс|silver/i);
     });
   }
 
